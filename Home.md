@@ -1,1 +1,1 @@
-Welcome to the core wiki!
+../../grblHAL Wiki/grblHAL.wiki/Home.md

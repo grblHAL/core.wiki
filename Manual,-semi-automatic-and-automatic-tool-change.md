@@ -1,0 +1,1 @@
+../../grblHAL Wiki/grblHAL.wiki/Manual,-semi-automatic-and-automatic-tool-change.md

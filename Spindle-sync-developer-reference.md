@@ -1,0 +1,1 @@
+../../grblHAL Wiki/grblHAL.wiki/Spindle-sync-developer-reference.md
