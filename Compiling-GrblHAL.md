@@ -1,8 +1,43 @@
-### Preparation
+## Preparation
 
-* Download the grblHAL code \(and unpack if as a .zip file\) to somewhere, if for an Eclipse based IDE typically outside your project workspace - if for Arduino it _has to be_ somewhere outside of your sketchbook folder.
+* Download the grblHAL driver for the processor of choice \(and unpack if as a .zip file\) to somewhere, if for an Eclipse based IDE typically outside your project workspace - if for Arduino it _has to be_ somewhere outside of your sketchbook folder.  
+The best way to download is to use [git](https://git-scm.com/downloads) or [Github desktop](https://desktop.github.com/) as this will automatically fetch the needed submodules required.
 
-### Compile time configuration
+The repository URL or _Download ZIP_ button will appear when clicking on the green _Code_ button in the driver repository page.
+
+![Download](images/download.png)
+
+An example for the iMXRT1062 driver \(for Teensy 4.x boards\):
+
+#### Using git command line
+
+Open a command window/console and `cd` to the directory to download to then for the initial download issue:
+
+`git clone --recurse-submodules https://github.com/grblHAL/iMXRT1062.git`
+
+This will create a directory for the driver and fetch the driver and all required and optional submodules.
+
+For later updates `cd` to the driver directory and issue:
+
+`git pull --recurse-submodules`
+
+#### Using Github desktop
+
+Select _File > Clone repository..._ and then the _URL_ tab, paste or type the URL in the _Repository URL_ field and select the directory \(_Local path_\) to download to if somewhere else that the default suggested.
+Then press _Clone_ to download.
+
+AFAIKT Github desktop does not fetch the latest submodules when fetching updates so either command line git has to be used or the local copy has to be deleted and then cloned anew.
+
+#### Downloading zip
+
+The zip-file downloaded for a drive sadly does not contain the submodule code, only empty folders for it, so this has to be downloaded separately and copied to the correct ones.
+As a bare minimum the [core](https://github.com/grblHAL/core) has to downloaded and copied to the _grbl_ folder, other submodules are dependent on the configuration in _`my_machine.h`_.
+
+Some drivers "hide" the linked submodules down in the source tree - for the iMXRT1062 driver they can be seen, and opened from, the [grblHAL_Teensy4/src](https://github.com/grblHAL/iMXRT1062/tree/master/grblHAL_Teensy4/src) folder, for most they are visible from the root.
+Submodules are shown as a link \(typically in a blue color\) and has a `@` character followed by an id after the folder name.  
+__NOTE:__ It is best to follow submodule links provided in the driver for download as this may lead to code that could be different from the one downloaded directly from the core or a plugin repository. If different compile or run time errors are likely to surface.
+
+## Compile time configuration
 
 Note that changing the configuration files after a driver is loaded into the IDE must be done by editing the files in their new location.
 
@@ -89,4 +124,4 @@ __Note:__ Do _not_ change or delete existing symbols unless told so in the drive
 ![STM32 Symbols](images/STM32_Symbols.png)
 
 ---
-2020-01-20
+2021-03-19
