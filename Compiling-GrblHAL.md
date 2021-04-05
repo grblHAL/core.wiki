@@ -9,7 +9,7 @@ The repository URL or _Download ZIP_ button will appear when clicking on the gre
 
 An example for the iMXRT1062 driver \(for Teensy 4.x boards\):
 
-#### Using git command line
+#### Using [git](https://git-scm.com/downloads) command line
 
 Open a command window/console and `cd` to the directory to download to then for the initial download issue:
 
@@ -21,16 +21,21 @@ For later updates `cd` to the driver directory and issue:
 
 `git pull --recurse-submodules`
 
-#### Using Github desktop
+#### Using [Github desktop](https://desktop.github.com/) \(Windows and MacOS\)
+
 
 Select _File > Clone repository..._ and then the _URL_ tab, paste or type the URL in the _Repository URL_ field and select the directory \(_Local path_\) to download to if somewhere else that the default suggested.
 Then press _Clone_ to download.
 
 AFAIKT Github desktop does not fetch the latest submodules when fetching updates so either command line git has to be used or the local copy has to be deleted and then cloned anew.
 
+#### Using [Tortoise git](https://tortoisegit.org/) \(Windows only\)
+
+I have not installed this yet but should be possible to use.
+
 #### Downloading zip
 
-The zip-file downloaded for a drive sadly does not contain the submodule code, only empty folders for it, so this has to be downloaded separately and copied to the correct ones.
+The zip-file downloaded for a driver sadly does not contain the submodule code, only empty folders for it, so this has to be downloaded separately and copied to the correct ones.
 As a bare minimum the [core](https://github.com/grblHAL/core) has to downloaded and copied to the _grbl_ folder, other submodules are dependent on the configuration in _`my_machine.h`_.
 
 Some drivers "hide" the linked submodules down in the source tree - for the iMXRT1062 driver they can be seen, and opened from, the [grblHAL_Teensy4/src](https://github.com/grblHAL/iMXRT1062/tree/master/grblHAL_Teensy4/src) folder, for most they are visible from the root.
