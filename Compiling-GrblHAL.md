@@ -68,7 +68,7 @@ These files should normally not be changed by end users.
 
 ### Arduino IDE
 
-__NOTE:__ Before starting, delete prior GrblHAL library installations from the Arduino IDE. Otherwise, you'll have compiling issues!  
+__NOTE:__ Before starting, delete prior grblHAL library installations from the Arduino IDE. Otherwise, you'll have compiling issues!  
 
 On a Mac, Arduino libraries are located in _`~/My Documents/Arduino/libraries/`_.  
 On Windows, it's in _`My Documents\Arduino\libraries`_.  
@@ -88,9 +88,9 @@ You can confirm that the library has been added by checking the _File > Examples
 __IMPORTANT:__ Select the _`grblHAL_xxx`_ folder inside the driver folder, which only contains the source files and an example directory.
 If you accidentally select the .zip file or the wrong folder, you will need to navigate to your Arduino library, delete the mistake, and re-do Step 2.
 
-3. Open the GrblHAL_xxx_Upload example.
+3. Open the grblHAL_xxx_Upload example.
 
-* Select _File > Examples > GrblHAL for xxx > GrblHAL_xxx_Upload_.  
+* Select _File > Examples > grblHAL for xxx > grblHAL_xxx_Upload_.  
 
 4. Compile and upload Grbl to your Arduino.
 
@@ -129,4 +129,4 @@ __Note:__ Do _not_ change or delete existing symbols unless told so in the drive
 ![STM32 Symbols](images/STM32_Symbols.png)
 
 ---
-2021-03-19
+2021-04-13
