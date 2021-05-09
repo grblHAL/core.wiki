@@ -7,7 +7,7 @@ Download and install [Eclipse IDE for C/C++ Developers](https://www.eclipse.org/
 
 Download and install [Link Shell Extension](https://schinagl.priv.at/nt/hardlinkshellext/linkshellextension.html).
 
-Clone or download and unzip the [grblHAL](https://github.com/terjeio/grblHAL) source to a folder somewhere of your choice.
+Clone or download and unzip the relevant [grblHAL](https://github.com/grblHAL) driver source to a folder somewhere of your choice.
 
 Create a folder for your Eclipse workspace.
 
@@ -42,4 +42,4 @@ Then drag and drop in the same way you did to the Eclipse _Driver Teensy4_ proje
 5. If you cloned grblHAL it is now possible to push from the grblHAL folder as all file changes is still stored there.
 
 ---
-2020-10-09
+2021-05-09

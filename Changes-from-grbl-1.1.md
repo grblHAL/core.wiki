@@ -25,11 +25,11 @@ If soft limits are enabled and a rotary axis is in use for which it is not desir
 
 ### Workaround
 
-A new conditional compilation statement `COMPATIBILITY_LEVEL` has been added to [config.h](https://github.com/terjeio/grblHAL/blob/master/grbl/config.h) in order to increase backwards compatibility with grbl 1.1.
+A new conditional compilation statement `COMPATIBILITY_LEVEL` has been added to [config.h](https://github.com/grblHAL/core/blob/master/config.h) in order to increase backwards compatibility with grbl 1.1.
 
 `COMPATIBILITY_LEVEL 1` - this disables some extensions such as manual tool change support and makes GrblHAL report itself as `Grbl 1.1...` instead of `GrblHAL 1.1...`
 
-`COMPATIBILITY_LEVEL 2` - in addtion to level 1 this disables new `$$`-settings as well. Change `#define` statements in [defaults.h](https://github.com/terjeio/grblHAL/blob/master/grbl/defaults.h) to set default values for these instead.
+`COMPATIBILITY_LEVEL 2` - in addtion to level 1 this disables new `$$`-settings as well. Change `#define` statements in [defaults.h](https://github.com/grblHAL/core/blob/master/defaults.h) to set default values for these instead.
 
 `COMPATIBILITY_LEVEL 10` - in addition to level 2 this disables support for extra coordinate systems (G59.1, G59.2 and G59.3) as well as some `$G` report extensions.
 
@@ -38,4 +38,4 @@ See [Compatiblity levels](Compatibility-level) for further details.
 Changes will be made to this workaround if required.
 
 ---
-2020-09-30
+2021-05-09

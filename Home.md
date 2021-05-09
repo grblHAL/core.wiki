@@ -1,6 +1,6 @@
 ### Architecture
 
-GrblHAL is a rewrite of grbl1.1 aimed at 32-bit processors. A hardware abstraction layer (HAL) has been introduced in order to completely separate the core grbl code from the processor/hardware specific code (driver coder). The driver code is accessed from the core via function pointers and the driver announces implemented functionality via these and flags in the HAL structure.
+grblHAL is a rewrite of grbl 1.1 aimed at 32-bit processors. A hardware abstraction layer (HAL) has been introduced in order to completely separate the core grbl code from the processor/hardware specific code (driver coder). The driver code is accessed from the core via function pointers and the driver announces implemented functionality via these and flags in the HAL structure.
 
 This approach has resulted in a "clean" grbl core that is not "contaminated" by any processor/hardware specific code. Changes/bug fixes to the core are thus instantly available to all drivers, there should be no need to touch it for updates...
 
@@ -12,5 +12,5 @@ The HAL API also provides optional function pointer entries (hooks) allowing the
 
 ***
 
-A growing number of [plugins](https://github.com/terjeio/grblHAL/tree/master/plugins) utilizing the HAL API has been made, such as SD-card streaming, Trinamic driver support, keypad and encoder support, to name a few.  
-Some [template](https://github.com/terjeio/grblHAL/tree/master/templates) code is also provided, this for those who wish to write a new driver or extend grblHAL with custom functionality.
+A growing number of [plugins](https://github.com/grblHAL/plugins) utilizing the HAL API has been made, such as SD-card streaming, Trinamic driver support, keypad and encoder support, to name a few.  
+Some [template](https://github.com/grblHAL/Templates) code is also provided, this for those who wish to write a new driver or extend grblHAL with custom functionality.

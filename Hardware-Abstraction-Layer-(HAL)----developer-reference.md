@@ -27,28 +27,38 @@ This in turn:
 
 ---
 
-__Constants:__
+#### Constants:
 
 `uint32_t version` - HAL version, driver should verify match (set by grbl core).
 
-`char *info`	   - pointer to driver info string, typically name of processor/platform.
+`char *info` - pointer to driver info string, typically name of processor/platform.
 
+`char *driver_version` - pointer to driver version date string in YYMMDD format.
+
+`char *driver_options` - pointer to optional comma separated string with driver options for the [NEWOPT](https://github.com/grblHAL/core/wiki/Report-extensions#controller-information-extensions) report.
+
+`char *board` - pointer to optional board name string.
+	
 `uint32_t f_step_timer` - frequency of main stepper timer in Hz.
 
 `uint32_t rx_buffer_size` - input stream buffer size.
 
 ---
 
-__Required entry points that must be assigned by the driver:__
+#### Required entry points that must be assigned by the driver:
 
 `bool (*driver_setup)(settings_t *settings)`  
 Called after settings has been loaded from nonvolatile storage. The driver should use this to enable the required peripherals and perform initial initialization of these.
 
+__Limits struct:__
+
 `void (*limits_enable)(bool on)`  
 Used for enabling/disabling limit switches interrupt.
 
-`axes_signals_t (*limits_get_state)(void)`  
+`limit_signals_t (*limits_get_state)(void)`  
 Returns current limit switches status.
+
+__Coolant:__
 
 `void (*coolant_set_state)(coolant_state_t mode)`
 Set coolant state (flood and mist).
@@ -56,12 +66,14 @@ Set coolant state (flood and mist).
 `coolant_state_t (*coolant_get_state)(void)`  
 Returns current coolant state (flood and mist) as read from GPIO outputs.
 
-`void (*delay_ms)(uint32_t ms, void (*callback)(void))`  
+`void (*delay_ms)(uint32_t ms, delay_callback_ptr callback)`  
 Delay execution for a number of milliseconds, if a callback function is provided \(not `NULL`\) it will return immediately after setting up the callback for execution after the delay expires.
-NOTE: the callback function may be called from interrupt context.
+NOTE: the callback function may be called from interrupt context. A pending callback may be cancelled by a subsequent call with ms = 0.
 
 `bool (*probe_get_state)(void)`  
 Returns current probe state taking into account the current inversion status. The driver may implement this by the means of an interrupt handler for maximum responsiveness.
+
+__Spindle struct:__
 
 `void (*spindle_set_state)(spindle_state_t state, float rpm)`  
 Enable/disable spindle according to the supplied parameters.
@@ -96,11 +108,19 @@ Sets up the stepper timer for the next step interval. A free running timer with 
 `void (*stepper_pulse_start)(stepper_t *stepper)`  
 Starts pulse output. The driver may implement several version of this to reduce call overhead. Eg. one for "standard" pulse output \(no delay\), a delayed version or, if spindle sync is supported, a version handling the spindle sync. The driver can then dynamically switch between these as required.
 
+__Stream structure, io_stream_t:__
+
+stream_type_t type;  
+Stream type enum, allowed alues defined in stream.h - defaults to `StreamType_Serial`.
+
 `uint16_t (*stream.get_rx_buffer_available)(void)`  
 Returns number of free character slots in the input stream buffer.
 
 `bool (*stream.write)(const char *s)`  
 Write a 0 terminated string to the current output stream.
+
+stream_write_char_ptr write_char;
+Write a single character to the current ouput stream, returns true if successful.
  
 `void (*stream.write_all)(const char *s)`  
 Write a 0 terminated string to all enabled output streams.
@@ -116,7 +136,12 @@ Flushes the current input stream buffer and inserts a CAN character. This will t
 
 `bool (*stream.suspend_read)(bool await)`  
 
+`bool (*stream.enqueue_realtime_command)(char data)`  
+Set by the core at startup, to be called for every received character to allow the core to pick off real-time command characters. Returns true if character has been picked off.
+
 The stream handling functions may be used to redirect input and output streams by replacing the handlers. Eg. when reading from a SD card redirect `stream.read` to the SD card get_next_character function.  Similarily other streams may be dynamically switched in or out by replacing the handler functions on connect/disconnect events - there is no need for the grbl core to know what the stream source is. An added benefit of this is that the serial stream will be available for reconfiguration if there is any problems with the setup.
+
+__Atomic set/clear functions:__
 
 `void (*set_bits_atomic)(volatile uint_fast16_t *value, uint_fast16_t bits)`  
 Set bits in a variable atomically.
@@ -128,11 +153,11 @@ Clear bits in a variable atomically. Returns the original value.
 Set a variable atomically. Returns the original value.
 
 `void (*settings_changed)(settings_t *settings)`  
-Called after initialization is complete and after settings change.
+Called after initialization is complete and after settings changes.
 
 ---
 
-__Optional entry points that may be assigned by the driver:__
+#### Optional entry points that may be assigned by the driver:
 
 __NOTE:__ these entry points may temporarily be set 'active' by the driver, deactivate by assigning `NULL`.
 
