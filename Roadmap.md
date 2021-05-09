@@ -19,6 +19,8 @@ Drivers planned:
 - [ ] Cypress PSoC 6 on a [CY8CPROTO-063-BLE](https://www.cypress.com/documentation/development-kitsboards/psoc-6-ble-prototyping-kit-cy8cproto-063-ble) card.  
 This is a dual processor core, I may add a LCD display with code running on the M0 core. Delegating step generation to a separate core is also something I want to try...
 
+Driver enhancements:
+
 - [ ] Add uniform way to specify ganged/auto-squared axes to _my_machine.h_. Add this option to drivers capable of handling it.
 
 - [ ] Add generic crossbar for assigning some GPIO pins to function via run-time configuration. Needs core changes for handling settings?
