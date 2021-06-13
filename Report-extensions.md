@@ -11,7 +11,7 @@
 <a name="realtime"></a>
 ### Realtime report
 
-`[<Idle|Run|Hold|Jog|Alarm|Door|Check|Home|Sleep|Tool>{:<substatus>}|<WPos:|MPos:><axis positions>{|Bf:<block buffers free>,<RX characters free>}{|Ln:<line number>}{|FS:<feed rate>,<programmed rpm>{,<actual rpm>}}{|PN:<signals>}{|WCO:<axis offsets>}{|WCS:G<coordinate system>}{|Ov:<overrides>}{|A:<accessory status>}{|MPG:<0|1>}{|H:<0|1>{,<axis bitmask>}}{|D:<0|1>}{|Sc:<axisletters>}{|TLR:<0|1>}{|FW:<firmware>}]`
+`[<Idle|Run|Hold|Jog|Alarm|Door|Check|Home|Sleep|Tool>{:<substatus>}|<WPos:|MPos:><axis positions>{|Bf:<block buffers free>,<RX characters free>}{|Ln:<line number>}{|FS:<feed rate>,<programmed rpm>{,<actual rpm>}}{|PN:<signals>}{|WCO:<axis offsets>}{|WCS:G<coordinate system>}{|Ov:<overrides>}{|A:<accessory status>}{|MPG:<0|1>}{|H:<0|1>{,<axis bitmask>}}{|D:<0|1>}{|Sc:<axisletters>}{|TLR:<0|1>}{|FW:<firmware>}{|In:<result>}]`
 
 A new status, `Tool` has been added for the [tool change protocol](Manual-tool-change-protocol).
 
@@ -86,6 +86,9 @@ New element `|FW:<firmware>` used to report firmware type, only added to full re
 
 This element is always reported as `|FW:grblHAL` and only when [COMPATIBILITY_LEVEL](Compatibility-level) is less than 2. Available from build 20210112.
 
+New element `|In:<result>` used to report last result from `M66` - _Wait for input_, only added on changes.   
+`-1` is reported if `M66` execution failed, `0` or positive value if not. For digital inputs `0` for low level or `1` for high level is reported. Available from build 20210613.
+
 Since some of the elements are only sent on changes an additional real time request character, `0x87`, has been added for getting the complete status.
 
 __NOTE__: Drivers and/or plugins may extend this report with additional elements. Senders should be able to handle that, as a minimum by ignoring them.
@@ -131,6 +134,12 @@ A second line of options is added:
 A third line with firmware name added:  
 
 `[FIRMWARE:grblHAL]`
+
+If auxilary inputs or outputs are available number of ports are added, e.g:
+
+`[AUX IO:3,1,0,0]`
+
+The comma separated list contains number of digital inputs, digital outputs, analog inputs and analog outputs respectively. Available from build 20210613.
 
 Optional driver info, e.g:
 ```
@@ -227,12 +236,12 @@ Data types:
 
 * `0` - Boolean, typically rendered as a check box.
 * `1` - Bitfield, typically rendered as a column of check boxes.  
-The `<format>` field contains a comma separated list of labels: the first corresponds to bit 0, second to bit 1 and so on.
+The `<format>` field contains a comma separated list of labels: the first corresponds to bit 0, second to bit 1 and so on. Labels named "N/A" are for unavailable fields and should not be shown in the UI.
 * `2` - Exlusive bitfield, typically rendered as a column of check boxes.  
-The `<format>` field contains a comma separated list of labels: the first corresponds to bit 0, second to bit 1 and so on.
+The `<format>` field contains a comma separated list of labels: the first corresponds to bit 0, second to bit 1 and so on. Labels named "N/A" are for unavailable fields and should not be shown in the UI.  
 When bit 0 is not set checkboxes for other bits should be disabled.
 * `3` - Radio buttons
-The `<format>` field contains a comma separated list of labels: the first corresponds to the value 0, second to value 1 and so on.
+The `<format>` field contains a comma separated list of labels: the first corresponds to the value 0, second to value 1 and so on. Labels named "N/A" are for unavailable options and should not be shown in the UI.
 * `4` - Axis mask, a bit field typically rendered as a column of check boxes. Number of check boxes corresponds to number of axes, bit 0 is for the X-axis, bit 1 for Y and so on.
 * `5` - Integer, typically rendered as a numeric input field. 
 * `6` - Decimal, typically rendered as a numeric input field.
@@ -259,4 +268,4 @@ Setting groups are hierachical and can be used for presenting settings in a grou
 `[SETTINGGROUP:1|0|General]`
 
 ---
-2021-01-20
+2021-06-13

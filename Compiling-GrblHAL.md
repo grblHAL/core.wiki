@@ -1,7 +1,7 @@
 ## Preparation
 
 * Download the grblHAL driver for the processor of choice \(and unpack if as a .zip file\) to somewhere, if for an Eclipse based IDE typically outside your project workspace - if for Arduino it _has to be_ somewhere outside of your sketchbook folder.  
-The best way to download is to use [git](https://git-scm.com/downloads) or [Github desktop](https://desktop.github.com/) as this will automatically fetch the needed submodules required.
+The best way to download is to use [git](https://git-scm.com/downloads) or [Github desktop](https://desktop.github.com/) as this will automatically fetch the required submodules.
 
 The repository URL or _Download ZIP_ button will appear when clicking on the green _Code_ button in the driver repository page.
 
