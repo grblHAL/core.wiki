@@ -1,4 +1,4 @@
-### grblHAL, driver interface
+### grblHAL, HAL driver interface
 
 There is only one fixed entry point into the driver, `driver_init()`, that is used for enabling the serial stream, nonvolatile storage and initializing the required function pointers. Please note that the grbl core can, and will, only access the driver via this function call and the published HAL entries. The driver, however, is free to call the public functions and reference data structures in the grbl core as it sees fit.
 
@@ -25,7 +25,9 @@ This in turn:
 * calls `hal.driver_setup` so that the driver can configure the hardware.
 * sets up internal variables and starts the main protocol loop.
 
-A switch to generated documentation is underway, its temporary home is [here](http://svn.io-engineering.com/grblHAL/html/)
+A switch to generated documentation is underway, its temporary home is [here](http://svn.io-engineering.com/grblHAL/html/).
+
+For convenience, [this is a direct link to the HAL structure](http://svn.io-engineering.com/grblHAL/html/structgrbl__hal__t.html). 
 
 Please note that it will take some time to complete it.
 
