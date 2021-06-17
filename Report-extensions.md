@@ -135,7 +135,7 @@ A third line with firmware name added:
 
 `[FIRMWARE:grblHAL]`
 
-If auxilary inputs or outputs are available number of ports are added, e.g:
+If auxilary inputs or outputs are available number of ports is added, e.g:
 
 `[AUX IO:3,1,0,0]`
 
