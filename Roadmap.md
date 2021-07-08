@@ -21,7 +21,7 @@ This is a dual processor core, I may add a LCD display with code running on the 
 
 Driver enhancements:
 
-- [ ] Add uniform way to specify ganged/auto-squared axes to _my_machine.h_. Add this option to drivers capable of handling it.
+- [x] Add uniform way to specify ganged/auto-squared axes to _my_machine.h_. Add this option to drivers capable of handling it.
 
 - [ ] Add generic crossbar for assigning some GPIO pins to function via run-time configuration. Needs core changes for handling settings?
 
@@ -38,4 +38,4 @@ Driver enhancements:
 - [ ] [OpenPNP](https://github.com/grblHAL/Plugin_OpenPNP) - work started, testers invited. Adds a small number of Marlin specific M-codes, needs a simple core change to complete. Add as option to capable drivers.
 
 ---
-2021-05-09
+2021-07-08

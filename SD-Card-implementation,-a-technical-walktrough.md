@@ -1,4 +1,4 @@
-The SD Card implementation makes good use of the fact that the HAL is function pointer based. This allows code to be "hooked into" GrblHAL without the core codebase needing any changes or beeing aware that changes are beeing made to its runtime environment.
+The SD Card implementation makes good use of the fact that the HAL is function pointer based. This allows code to be "hooked into" grblHAL without the core codebase needing any changes or beeing aware that changes are beeing made to its runtime environment.
 
 In order to stream GCode from a SDCard a number of features needs to be implemented:
 
@@ -165,7 +165,7 @@ We call the original report function so that the GCode sender is also made aware
 
 ### Manual tool change
 
-GrblHAL has support for manual tool change (driver dependent), in order for this to work when streaming a job from the SD Card we must pause the streaming and allow normal input to take place until tool change is complete.
+grblHAL has support for manual tool change (driver dependent), in order for this to work when streaming a job from the SD Card we must pause the streaming and allow normal input to take place until tool change is complete.
 Manual tool change support activated in the core by pointing `hal.stream.suspend_read` to a handler function, if NULL then M6 commands will result in an error beeing generated. Our handler looks like this:
 
 ```
