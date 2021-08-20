@@ -126,6 +126,7 @@ A second line of options is added:
 `PC` - Probe connected signal/handling available.  
 `PID` - PID log data available.  
 `RT+` or `RT-` - Top bit set versions of printable real-time commands plus some additional ones are available.  
+`SED` - Settings descriptions available. Use `$SED=<n>` to output description for setting `<n>`, e.g. `$SED=14` to get a description for `$14`.  
 `SD` - SD Card streaming available.  
 `SS` - Spindle sync available.  
 `TC` - Manual tool change (M6) available.  
@@ -203,7 +204,7 @@ Since grblHAL supports plugins and driver specific extensions it will be hard to
 
 #### Alarm codes
 
-Alarms can be enumerated with the `$EA` system command. Response is a line for each alarm.
+Alarms can be enumerated with the `$EA` system command. Response is one line for each alarm, last line is `ok`.
 
 `[ALARMCODE:<code>|<message>|<description>]`
 
@@ -211,7 +212,7 @@ Alarms can be enumerated with the `$EA` system command. Response is a line for e
 
 #### Error codes
 
-Error codes can be enumerated with the `$EA` system command. Response is a line for each alarm.
+Error codes can be enumerated with the `$EA` system command. Response is one line for each alarm, last line is `ok`.
 
 `[ERRORCODE:<code>|<message>|<description>]`
 
@@ -219,7 +220,9 @@ Error codes can be enumerated with the `$EA` system command. Response is a line 
 
 #### Settings
 
-Settings can be enumerated with the `$ES` system command. Response is  a line for each alarm.
+Settings can be enumerated with the `$ES`, `$ESG` or '`$ESH` system commands. Response is one line for each setting, last line is `ok`.
+
+__`$ES` formatted:__
 
 `[SETTING:<id>|<group id>|<name>|{<unit>}|<data type>|{<format}]|{<min>}|{<max>}]`
 
@@ -258,9 +261,19 @@ Data formats:
 
 `[SETTING:0|18|Step pulse time|microseconds|6|#0.0|2.0|]`
 
+__`$ESG` formatted__ \(from build 202108219\ - experimental):
+
+Outputs settings information in standard [Grbl csv-format](https://github.com/gnea/grbl/tree/master/doc/csv).
+Output is intended for sender use.
+
+__`$ESH` formatted__ \(from build 202108219\ - experimental):
+
+Outputs settings information in grblHAL tab-separated format.
+Output is intended for sender use.
+
 #### Setting groups
 
-Setting groups can be enumerated with the `$EG` system command. Response is a line for each group.
+Setting groups can be enumerated with the `$EG` system command. Response is one line for each group, last line is `ok`.
 Setting groups are hierachical and can be used for presenting settings in a grouped manner \(treeview\).
 
 `[SETTINGGROUP:<id>|<parent id>|<name>]`
@@ -268,4 +281,4 @@ Setting groups are hierachical and can be used for presenting settings in a grou
 `[SETTINGGROUP:1|0|General]`
 
 ---
-2021-06-13
+2021-08-20
