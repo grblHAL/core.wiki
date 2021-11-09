@@ -220,7 +220,7 @@ Error codes can be enumerated with the `$EA` system command. Response is one lin
 
 #### Settings
 
-Settings can be enumerated with the `$ES`, `$ESG` or '`$ESH` system commands. Response is one line for each setting, last line is `ok`.
+Settings can be enumerated with the `$ES`, `$ESG` or `$ESH` system commands. Response is one line for each setting, last line is `ok`.
 
 __`$ES` formatted:__
 

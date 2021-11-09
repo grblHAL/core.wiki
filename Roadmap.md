@@ -12,9 +12,12 @@ __Note:__ available processor peripherals such as timers and GPIO pins will limi
 
 Drivers planned:
 
-- [x] STM32F446 on a [NUCLEO-F446RE](https://www.st.com/en/evaluation-tools/nucleo-f446re.html) board. This is likely to become a part of the existing STM324xx driver. I am considering creating a breakout board similar to my [CNC BoosterPack](https://github.com/terjeio/CNC_Boosterpack) for the ST morpho extension bus found on the Nucleo boards.
+- [x] STM32F446 on a [NUCLEO-F446RE](https://www.st.com/en/evaluation-tools/nucleo-f446re.html) board. This is likely to become a part of the existing STM324xx driver.
+I have created a [breakout board ](https://github.com/terjeio/CNC_Breakout_Nucleo64)for the ST morpho extension bus found on the Nucleo boards.
 
-- [ ] STM32F756 on a [NUCLEO-F756RE](https://www.st.com/en/evaluation-tools/nucleo-f756zg.html) board. Has plenty of GPIO pins and cabled ethernet. Can use Arduino UNO V3 format breakout boards...
+- [ ] STM32F756 on a [NUCLEO-F756RE](https://www.st.com/en/evaluation-tools/nucleo-f756zg.html) board.
+Has plenty of GPIO pins and cabled ethernet. Can use Arduino UNO V3 format breakout boards...  
+An initial [version](https://github.com/grblHAL/STM32F7xx) has been published.
 
 - [ ] Cypress PSoC 6 on a [CY8CPROTO-063-BLE](https://www.cypress.com/documentation/development-kitsboards/psoc-6-ble-prototyping-kit-cy8cproto-063-ble) card.  
 This is a dual processor core, I may add a LCD display with code running on the M0 core. Delegating step generation to a separate core is also something I want to try...
@@ -35,7 +38,7 @@ Driver enhancements:
 
 - [ ] [Plasma/THC](https://github.com/grblHAL/Plugin_plasma) - work started, testers invited.
 
-- [ ] [OpenPNP](https://github.com/grblHAL/Plugin_OpenPNP) - work started, testers invited. Adds a small number of Marlin specific M-codes, needs a simple core change to complete. Add as option to capable drivers.
+- [ ] [OpenPNP](https://github.com/grblHAL/Plugin_OpenPNP) - work started, testers invited. Adds a number of Marlin specific M-codes. Add as option to capable drivers.
 
 ---
-2021-07-08
+2021-08-26
