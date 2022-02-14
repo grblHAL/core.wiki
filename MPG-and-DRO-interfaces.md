@@ -1,7 +1,6 @@
 
 Third party apps can interact with the controller in a number of different ways.  
 
-
 ### Keypad plugin
 
 The keypad plugin translates single character commands to actions. It supports two interfaces, one via I2C and one via an UART channel.  
@@ -34,7 +33,9 @@ in _my_machine.h_ and changing it to
 `#define KEYPAD_ENABLE 2`
  
 _Controller requirements:__  
-A free UART port. The UART port may be RX only if the main communication port can be "listened" to by the app by physically tapping its TX line.
+A free UART port \(_not USB_\). The UART port may be RX only if the main communication port can be "listened" to by the app by physically tapping its TX line.
+
+The default connection parameters are 115200 baud, 1 start bit, no parity and 1 stop bit.
 
 ---
 
@@ -76,12 +77,19 @@ has to be uncommented and changed to
 `#define KEYPAD_ENABLE 2`
 
 _Controller requirements:__  
-A free UART port and, if pin based mode switching is used, a pin that can be changed between output and input with pullup. The pin should be interrupt capable.  
+A free UART port \(_not USB_\) and, if pin based mode switching is used, a pin that can be changed between output and input with pullup. The pin should be interrupt capable.  
 The UART port may be RX only if the main communication port can be "listened" to by the app by physically tapping its TX line.
+
+The default connection parameters are 115200 baud, 1 start bit, no parity and 1 stop bit.
+
+#### Relevant links:
+
+[Grbl interface](https://github.com/gnea/grbl/wiki/Grbl-v1.1-Interface)  
+[Grbl jogging](https://github.com/gnea/grbl/wiki/Grbl-v1.1-Jogging)
 
 ---
 
 __NOTE:__ Currently only a few drivers and board maps support the full range of options. More may be added on request, or by pull requests, if the controller/board has the required resources available.
 
 ---
-2022-01-06
+2022-02-14
