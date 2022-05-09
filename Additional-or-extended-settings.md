@@ -11,12 +11,16 @@ Datatypes:
 <report mask> = bitmask where bit 0 = machine_position, 1 = buffer_state, 2 = line_numbers, 3 = feed_speed, 4 = pin_state, 5 = work_coord_offset, 6 = overrides, 7 = probe_coordinates, 8 = sync_on_wco_change, 9 = parser_state, 10 = alarm_substate, 11 - run substate
 ```
 
-$10=\<report mask\> default from `INVERT_CONTROL_PIN_MASK`.
+$4=\<axis mask\> default from `INVERT_ST_ENABLE_MASK`.  
+Enable signals can be set independently per axis unlike legacy Grbl where a boolean is used to set inversion for all axes.  
+__NOTE:__ If the stepper drivers shares the same enable signal only X enable \(bit 0\) is used.
+
+$10=\<report mask\> individual bits defaults from `DEFAULT_REPORT_*` definitions.
 
 $14=\<control mask\> default from `INVERT_CONTROL_PIN_MASK`.  
 Invert control input signals.
 
-Bits 4 - 7 cannot be set with $14 when COMPATIBILITY_LEVEL > 1 or the driver does not support the input. 
+Bits 4 - 7 cannot be set with $14 when COMPATIBILITY_LEVEL > 1 or the driver does not support the input.
 
 $15=\<coolant mask\> default from `INVERT_COOLANT_FLOOD_PIN` and `INVERT_COOLANT_MIST_PIN`.  
 Invert coolant output signals.
@@ -581,4 +585,4 @@ Used in mode 1 and 2 when `$TPW` command is issued and in mode 3 to obtain an in
 $344=\<n\> : Probing seek feed rate, default 200 mm/min.  
 
 ---
-2021-04-05
+2022-05-09

@@ -240,7 +240,7 @@ Data types:
 * `0` - Boolean, typically rendered as a check box.
 * `1` - Bitfield, typically rendered as a column of check boxes.  
 The `<format>` field contains a comma separated list of labels: the first corresponds to bit 0, second to bit 1 and so on. Labels named "N/A" are for unavailable fields and should not be shown in the UI.
-* `2` - Exlusive bitfield, typically rendered as a column of check boxes.  
+* `2` - Exclusive bitfield, typically rendered as a column of check boxes.  
 The `<format>` field contains a comma separated list of labels: the first corresponds to bit 0, second to bit 1 and so on. Labels named "N/A" are for unavailable fields and should not be shown in the UI.  
 When bit 0 is not set checkboxes for other bits should be disabled.
 * `3` - Radio buttons
@@ -261,15 +261,26 @@ Data formats:
 
 `[SETTING:0|18|Step pulse time|microseconds|6|#0.0|2.0|]`
 
-__`$ESG` formatted__ \(from build 202108219\ - experimental):
+__`$EAG` formatted__ \(from build 20210823\):
+
+Outputs alarm information in [Grbl csv-format](https://github.com/gnea/grbl/tree/master/doc/csv).
+Output is intended for sender use. _Note:_ The column for pre v1.1 alarm messages is populated with `"N/A"`, _Not Available_.
+
+__`$EEG` formatted__ \(from build 20210823\):
+
+Outputs error code information in standard [Grbl csv-format](https://github.com/gnea/grbl/tree/master/doc/csv).
+Output is intended for sender use. _Note:_ The column for pre v1.1 error messages is populated with `"N/A"`, _Not Available_.
+
+__`$ESG` formatted__ \(from build 20210819\):
 
 Outputs settings information in standard [Grbl csv-format](https://github.com/gnea/grbl/tree/master/doc/csv).
 Output is intended for sender use.
 
-__`$ESH` formatted__ \(from build 202108219\ - experimental):
+__`$ESH` formatted__ \(from build 20210819\):
 
 Outputs settings information in grblHAL tab-separated format.
 Output is intended for sender use.
+
 
 #### Setting groups
 
@@ -281,4 +292,4 @@ Setting groups are hierachical and can be used for presenting settings in a grou
 `[SETTINGGROUP:1|0|General]`
 
 ---
-2021-08-20
+2022-02-26
