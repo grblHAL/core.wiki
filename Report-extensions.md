@@ -36,9 +36,9 @@ Enhanced element `|PN:<signals>`
 `A` - A limit switch asserted, new   
 `B` - B limit switch asserted, new  
 `C` - C limit switch asserted, new  
-`A` - U limit switch asserted, new   
-`B` - V limit switch asserted, new  
-`C` - W limit switch asserted, new  
+`U` - U limit switch asserted, new   
+`V` - V limit switch asserted, new  
+`W` - W limit switch asserted, new  
 `D` - Door switch asserted  
 `R` - Reset switch asserted  
 `H` - Feed hold switch asserted  
