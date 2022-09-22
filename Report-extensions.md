@@ -46,7 +46,7 @@ Enhanced element `|PN:<signals>`
 `E` - E-Stop switch asserted, new  
 `L` - Block delete switch asserted, new  
 `T` - Optional program stop switch asserted, new  
-`M` - Motor warning, new - was `W` in builds <= 20220922
+`M` - Motor warning, new - was `W` in builds <= 20220922  
 `F` - Motor fault, new - was `M` in builds <= 20220922
 
 Enhanced element `|A:<accessory status`  
