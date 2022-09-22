@@ -36,6 +36,9 @@ Enhanced element `|PN:<signals>`
 `A` - A limit switch asserted, new   
 `B` - B limit switch asserted, new  
 `C` - C limit switch asserted, new  
+`A` - U limit switch asserted, new   
+`B` - V limit switch asserted, new  
+`C` - W limit switch asserted, new  
 `D` - Door switch asserted  
 `R` - Reset switch asserted  
 `H` - Feed hold switch asserted  
@@ -43,8 +46,8 @@ Enhanced element `|PN:<signals>`
 `E` - E-Stop switch asserted, new  
 `L` - Block delete switch asserted, new  
 `T` - Optional program stop switch asserted, new  
-`W` - Motor warning, new  
-`M` - Motor fault, new
+`M` - Motor warning, new - was `W` in builds <= 20220922
+`F` - Motor fault, new - was `M` in builds <= 20220922
 
 Enhanced element `|A:<accessory status`  
 `<accessory status>` is a string containing any of the following letters:
@@ -128,9 +131,12 @@ A second line of options is added:
 `RT+` or `RT-` - Top bit set versions of printable real-time commands plus some additional ones are available.  
 `SED` - Settings descriptions available. Use `$SED=<n>` to output description for setting `<n>`, e.g. `$SED=14` to get a description for `$14`.  
 `SD` - SD Card streaming available.  
+`YM` - YModem file transfer to SD card available.  
 `SS` - Spindle sync available.  
 `TC` - Manual tool change (M6) available.  
-`WIFI` - Wi-Fi streaming available.
+`WIFI` - Wi-Fi streaming available.  
+`FTP` - FTP file transfer from/to local storage available.  
+`WebDAV` - WebDAV file transfer from/to local storage available.  
 
 A third line with firmware name added:  
 
@@ -292,4 +298,4 @@ Setting groups are hierachical and can be used for presenting settings in a grou
 `[SETTINGGROUP:1|0|General]`
 
 ---
-2022-02-26
+2022-09-22
