@@ -110,6 +110,15 @@ Number of supported axes and tool table entries added to the first line:
 `$I+` extended response adds these tags:
 
 A second line of options is added:  
+`[AXS:<number of axes>:<axisletters>]`
+
+where `<number of axes>` is taken from the `N_AXIS` symbol definition in [grbl/config.h](https://github.com/grblHAL/core/blob/master/config.h).  
+and `<axisletters>` is the axisletters understood by the parser. For a 3-axis machine these are always `XYZ`, further axes will add to the string up to `XYZABCUV` for an 8-axis machine.  
+If ABC remapping is enabled by uncommenting `AXIS_REMAP_ABC2UVW` in [grbl/config.h](https://github.com/grblHAL/core/blob/master/config.h) `ABC` will be replaced by `UVW` according to the number of axes enabled.  
+Available from build 20220923.
+
+
+A third line of options is added:  
 `[NEWOPT:<comma separated list>]`
 
 `<comma separated list>` can contain any of the following values:
@@ -138,7 +147,7 @@ A second line of options is added:
 `FTP` - FTP file transfer from/to local storage available.  
 `WebDAV` - WebDAV file transfer from/to local storage available.  
 
-A third line with firmware name added:  
+A fourth line with firmware name added:  
 
 `[FIRMWARE:grblHAL]`
 
@@ -298,4 +307,4 @@ Setting groups are hierachical and can be used for presenting settings in a grou
 `[SETTINGGROUP:1|0|General]`
 
 ---
-2022-09-22
+2022-09-24
