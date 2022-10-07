@@ -11,7 +11,7 @@
 <a name="realtime"></a>
 ### Realtime report
 
-`[<Idle|Run|Hold|Jog|Alarm|Door|Check|Home|Sleep|Tool>{:<substatus>}|<WPos:|MPos:><axis positions>{|Bf:<block buffers free>,<RX characters free>}{|Ln:<line number>}{|FS:<feed rate>,<programmed rpm>{,<actual rpm>}}{|PN:<signals>}{|WCO:<axis offsets>}{|WCS:G<coordinate system>}{|Ov:<overrides>}{|A:<accessory status>}{|MPG:<0|1>}{|H:<0|1>{,<axis bitmask>}}{|D:<0|1>}{|Sc:<axisletters>}{|TLR:<0|1>}{|FW:<firmware>}{|In:<result>}]`
+`[<Idle|Run|Hold|Jog|Alarm|Door|Check|Home|Sleep|Tool>{:<substatus>}|<WPos:|MPos:><axis positions>{|Bf:<block buffers free>,<RX characters free>}{|Ln:<line number>}{|FS:<feed rate>,<programmed rpm>{,<actual rpm>}}{|Pn:<signals>}{|WCO:<axis offsets>}{|WCS:G<coordinate system>}{|Ov:<overrides>}{|A:<accessory status>}{|MPG:<0|1>}{|H:<0|1>{,<axis bitmask>}}{|D:<0|1>}{|Sc:<axisletters>}{|TLR:<0|1>}{|FW:<firmware>}{|In:<result>}]`
 
 A new status, `Tool` has been added for the [tool change protocol](Manual-tool-change-protocol).
 
@@ -25,7 +25,7 @@ Optional substatuses can be added to some statuses depending on `$10` setting fl
 
 `Alarm{:<alarm code>}` - current alarm code. Note that is is always added starting from build 20201212 if alarm code is > 0 and the report is requested by sending `0x87`.
 
-Enhanced element `|PN:<signals>`  
+Enhanced element `|Pn:<signals>`  
 `<signals>` is a string containing any of the following letters:
 
 `P` - probe triggered  
@@ -307,4 +307,4 @@ Setting groups are hierachical and can be used for presenting settings in a grou
 `[SETTINGGROUP:1|0|General]`
 
 ---
-2022-09-24
+2022-09-26

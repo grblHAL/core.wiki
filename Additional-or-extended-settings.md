@@ -1,4 +1,13 @@
-Datatypes:
+Plugins and code changes can add to and modify settings and settings availability.  
+To list all available settings in the controller use the `$help settings` command from a terminal,
+or for a specific group of settings `$help <group>` where `<group>` is a group from the help topics available.
+Use `$help` with no argument to list available topics.
+
+Other useful settings related commands:  
+`$<n>` where `<n>` is a setting number will output the current value.  
+`$$=<n>` where `<n>` is a setting number will output help for the setting.
+
+#### Datatypes:
 ```
 <n> = integer value
 <float> = floating point value
@@ -46,8 +55,22 @@ bit0 - enable hard limits.
 bit1 - enable strict mode when hard limits enabled, this bit cannot be changed when COMPATIBILITY_LEVEL > 1.
 ```
 
-`bit 1` default to `#define CHECK_LIMITS_AT_INIT` setting.  
-__NOTE:__ In strict mode switches will also be checked when `$X` is issued, if still engaged `error 45` will be reported. Homing is still possible, but for `$X` to work limit switches has to be disengaged or overridden.
+`bit 1` defaults to `#define CHECK_LIMITS_AT_INIT` setting.  
+__NOTE:__ In strict mode switches will also be checked when `$X` is issued, if still engaged `error 45` will be reported.
+Homing is still possible, but for `$X` to work limit switches has to be disengaged or overridden.
+
+$22=\<mask\>  
+Changed from original boolean to exclusive bitmask for enabling homing and homing features.  
+```
+bit0 - enable homing. Only when this bit is set can the other bits be set.  
+bit1 - enable single axis homing commands.
+bit2 - homing on startup required.
+bit3 - set machine origin to 0.
+bit4 - two switches shares one input pin.
+bit5 - allow manual homing of axes not automatically homed.
+bit6 - override locks, allow reset to clear homing on startup required alarm.
+bit7 - keep homed status on reset if possible.
+```
 
 $28=\<float\> default from `DEFAULT_G73_RETRACT`.
 Specifies `G73` retract distance in mm.
@@ -585,4 +608,4 @@ Used in mode 1 and 2 when `$TPW` command is issued and in mode 3 to obtain an in
 $344=\<n\> : Probing seek feed rate, default 200 mm/min.  
 
 ---
-2022-05-09
+2022-10-07
