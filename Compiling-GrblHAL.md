@@ -1,3 +1,22 @@
+## Web Builder (new, work in progress)
+
+Some drivers can now be built using the [Web Builder](http://svn.io-engineering.com:8080/).
+
+This has a user interface where driver features can be selected and the generated firmware can be downloaded from.
+
+How to flash the firmware is dependent on the driver and the board, some supports flashing via a SD card, some via a dedicated programmer and some via USB.
+I plan to add documentation for how to flash along the downloaded firmware in a zip file.
+
+Here is an overview:
+
+* ESP32: Either [Flash Download Tool](https://www.espressif.com/en/support/download/other-tools) \(Windows only\) or [python utility](https://docs.espressif.com/projects/esptool/en/latest/esp32s3/esptool/flashing-firmware.html).
+
+* iMXRT1062 \(Teensy 4.x\): Use the [Teensy Loader App](https://www.pjrc.com/teensy/loader.html).
+
+* STM32Fxxx: Use a debug probe such as [ST-Link](https://www.st.com/en/development-tools/st-link-v2.html), upload via virtual drive \(Nucleo boards\), SD card or USB depending on the board.
+
+* SAM3X8E \(Due\): [Bossa flash programming utility](http://www.shumatech.com/web/products/bossa).
+
 ## Preparation
 
 * Download the grblHAL driver for the processor of choice \(and unpack if as a .zip file\) to somewhere, if for an Eclipse based IDE typically outside your project workspace - if for Arduino it _has to be_ somewhere outside of your sketchbook folder.  
