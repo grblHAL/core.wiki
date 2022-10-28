@@ -17,6 +17,8 @@ Here is an overview:
 
 * SAM3X8E \(Due\): [Bossa flash programming utility](http://www.shumatech.com/web/products/bossa).
 
+* RP2040 \(Pi Pico & Pi Pico W\): Press and hold _BOOTSEL_ while plugging in the USB cable. This will mount a virtual drive, just drop the image \(_firmware.uf2_\) on it to flash.
+
 ## Preparation
 
 * Download the grblHAL driver for the processor of choice \(and unpack if as a .zip file\) to somewhere, if for an Eclipse based IDE typically outside your project workspace - if for Arduino it _has to be_ somewhere outside of your sketchbook folder.  
@@ -148,4 +150,4 @@ __Note:__ Do _not_ change or delete existing symbols unless told so in the drive
 ![STM32 Symbols](images/STM32_Symbols.png)
 
 ---
-2021-04-13
+2021-10-28
