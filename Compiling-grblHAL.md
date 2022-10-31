@@ -15,7 +15,7 @@ Here is an overview:
 
 * STM32Fxxx: Use a debug probe such as [ST-Link](https://www.st.com/en/development-tools/st-link-v2.html), upload via virtual drive \(Nucleo boards\), SD card or USB depending on the board.
 
-* SAM3X8E \(Due\): [Bossa flash programming utility](http://www.shumatech.com/web/products/bossa).
+* SAM3X8E \(Due\): [Bossa flash programming utility](http://www.shumatech.com/web/products/bossa). [How to use](https://mdac.com.au/2018/01/14/programming-the-arduino-due-with-bossa/) the utility.
 
 * RP2040 \(Pi Pico & Pi Pico W\): Press and hold _BOOTSEL_ while plugging in the USB cable. This will mount a virtual drive, just drop the image \(_firmware.uf2_\) on it to flash.
 
@@ -150,4 +150,4 @@ __Note:__ Do _not_ change or delete existing symbols unless told so in the drive
 ![STM32 Symbols](images/STM32_Symbols.png)
 
 ---
-2021-10-28
+2022-10-31
