@@ -9,7 +9,7 @@ I plan to add documentation for how to flash along the downloaded firmware in a 
 
 Here is an overview:
 
-* ESP32: Either [Flash Download Tool](https://www.espressif.com/en/support/download/other-tools) \(Windows only\) or [python utility](https://docs.espressif.com/projects/esptool/en/latest/esp32s3/esptool/flashing-firmware.html).
+* ESP32: Either [Flash Download Tool](https://www.espressif.com/en/support/download/other-tools) \(Windows only - [how to use](https://domoticx.com/esp32-software-esp-flash-download-tool-flasher/)\) or [python utility](https://docs.espressif.com/projects/esptool/en/latest/esp32s3/esptool/flashing-firmware.html).
 
 * iMXRT1062 \(Teensy 4.x\): Use the [Teensy Loader App](https://www.pjrc.com/teensy/loader.html).
 
@@ -150,4 +150,4 @@ __Note:__ Do _not_ change or delete existing symbols unless told so in the drive
 ![STM32 Symbols](images/STM32_Symbols.png)
 
 ---
-2022-10-31
+2022-11-09
