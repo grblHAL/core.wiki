@@ -177,8 +177,11 @@ Network Services:
 Bit 0: Telnet  
 Bit 1: Websocket  
 Bit 2: HTTP  
-Bit 3: mDNS
-Bit 4: SSDP
+Bit 3: FTP  
+Bit 4: DNS
+Bit 5: mDNS
+Bit 6: SSDP
+Bit 7: WebDAV
 </pre>
 
 $71=\<string\> : max 32 characters, default "GRBL".  
@@ -608,4 +611,4 @@ Used in mode 1 and 2 when `$TPW` command is issued and in mode 3 to obtain an in
 $344=\<n\> : Probing seek feed rate, default 200 mm/min.  
 
 ---
-2022-11-19
+2022-10-07
