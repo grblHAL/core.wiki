@@ -167,7 +167,7 @@ $64=\<boolean\> : default 0 (off).
 Force grbl to enter alarm mode on startup. Replaces #define FORCE_INITIALIZATION_ALARM.
 
 $65=\<boolean\> : default 0 (off).  
-Require homing sequence to be executed at startup\(?\). Replaces #define HOMING_INIT_LOCK.
+Allow feed rate override during probing. Replaces #define ALLOW_FEED_OVERRIDE_DURING_PROBE_CYCLES.
 
 #### Network settings:
 
@@ -608,4 +608,4 @@ Used in mode 1 and 2 when `$TPW` command is issued and in mode 3 to obtain an in
 $344=\<n\> : Probing seek feed rate, default 200 mm/min.  
 
 ---
-2022-10-07
+2022-11-19
