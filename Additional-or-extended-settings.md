@@ -78,7 +78,7 @@ Specifies `G73` retract distance in mm.
 $29=\<n\> : default from `DEFAULT_STEP_PULSE_DELAY`, range 0 - 10.  
 Stepper pulse delay in microseconds, replaces `#define STEP_PULSE_DELAY`.
 
-$31=\<n\> default value derived from `DEFAULT_LASER_MODE` and `DEFAULT_LATHE_MODE`.  
+$32=\<n\> default value derived from `DEFAULT_LASER_MODE` and `DEFAULT_LATHE_MODE`.  
 Changed from original boolean for enabling laser mode.  
 ```
 0 - normal mode.  
@@ -319,4 +319,4 @@ Used in mode 1 and 2 when `$TPW` command is issued and in mode 3 to obtain an in
 $344=\<n\> : Probing seek feed rate, default 200 mm/min.  
 
 ---
-2022-10-07
+2023-02-19
