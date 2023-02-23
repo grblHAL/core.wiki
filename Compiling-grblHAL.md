@@ -21,6 +21,12 @@ Here is an overview:
 
 ## Preparation
 
+#### Which build environment is used for building
+
+The default build environment is listed in the last row of the [driver lists](https://github.com/grblHAL/drivers).
+
+### Getting the source code
+
 * Download the grblHAL driver for the processor of choice \(and unpack if as a .zip file\) to somewhere, if for an Eclipse based IDE typically outside your project workspace - if for Arduino it _has to be_ somewhere outside of your sketchbook folder.  
 The best way to download is to use [git](https://git-scm.com/downloads) or [Github desktop](https://desktop.github.com/) as this will automatically fetch the required submodules.
 
@@ -149,5 +155,11 @@ __Note:__ Do _not_ change or delete existing symbols unless told so in the drive
 
 ![STM32 Symbols](images/STM32_Symbols.png)
 
+### Visual Studio Code \(VSCode\)
+
+The default build environment for Pi Pico \(RP2040\) is VSCode, see the https://github.com/grblHAL/RP2040 for link to information on how to.  
+Other drivers may also be built using VSCode, but this is not supported by the project for the time beeing.
+
 ---
-2022-11-09
+2023-02-23
+

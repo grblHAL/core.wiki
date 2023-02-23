@@ -9,7 +9,7 @@
 | \|               | Used within < > as a separator for allowed literal values. |
 
 <a name="realtime"></a>
-### Realtime report
+## Realtime report
 
 `[<Idle|Run|Hold|Jog|Alarm|Door|Check|Home|Sleep|Tool>{:<substatus>}|<WPos:|MPos:><axis positions>{|Bf:<block buffers free>,<RX characters free>}{|Ln:<line number>}{|FS:<feed rate>,<programmed rpm>{,<actual rpm>}}{|Pn:<signals>}{|WCO:<axis offsets>}{|WCS:G<coordinate system>}{|Ov:<overrides>}{|A:<accessory status>}{|MPG:<0|1>}{|H:<0|1>{,<axis bitmask>}}{|D:<0|1>}{|Sc:<axisletters>}{|TLR:<0|1>}{|FW:<firmware>}{|In:<result>}]`
 
@@ -96,11 +96,17 @@ Since some of the elements are only sent on changes an additional real time requ
 
 __NOTE__: Drivers and/or plugins may extend this report with additional elements. Senders should be able to handle that, as a minimum by ignoring them.
 
-### Other request responses or push messages
+## Other request responses or push messages
 
 __NOTE__: all request responses are delimited with \(ends with\) `ok` after the last line.
 
-#### Controller information extensions
+#### System command extensions
+
+`$help` or `$help <topic>`
+
+Lists help topics or help for a specific topic. Most topics are for available settings, `$help commands` will list available `$` system commands.  
+__NOTE:__ Some system commands may not be documented in this Wiki page as they could be implemented by a plugin or a driver and documented elsewhere,
+or because I have not made the effort to keep the documentation up to date.
 
 `$I` response:
 
@@ -171,7 +177,6 @@ Optional plugin info, e.g.:
 ```
 etc. for each plugin deciding to report itself.
 
-
 #### Parser state report extensions
 
 `$G` response:
@@ -212,7 +217,12 @@ __NOTE:__ This may change in future versions to include offsets for all axes. Se
 
 `[TLR:<tool length reference offset>]`
 
-### Code sets and enumerations
+`$pins` - enumerate pins.
+
+Outputs a list of pin mappings, processor pin designation -> named pin function.  
+__NOTE:__ This list may not be 100% accurate in that some pins may be missing from the list, depending on the driver and/or the board map used.
+
+## Code sets and enumerations
 
 Code sets and translations can be fetched from the controller, superseding the use of files that has to be kept in sync.
 Since grblHAL supports plugins and driver specific extensions it will be hard to keep senders up to date via files that has to be updated.
@@ -307,4 +317,4 @@ Setting groups are hierachical and can be used for presenting settings in a grou
 `[SETTINGGROUP:1|0|General]`
 
 ---
-2022-09-26
+2023-02-23
