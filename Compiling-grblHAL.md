@@ -157,7 +157,7 @@ __Note:__ Do _not_ change or delete existing symbols unless told so in the drive
 
 ### Visual Studio Code \(VSCode\)
 
-The default build environment for Pi Pico \(RP2040\) is VSCode, see the https://github.com/grblHAL/RP2040 for link to information on how to.  
+The default build environment for Pi Pico \(RP2040\) is VSCode, see the [driver readme](https://github.com/grblHAL/RP2040) for link to information on how to.  
 Other drivers may also be built using VSCode, but this is not supported by the project for the time beeing.
 
 ---
