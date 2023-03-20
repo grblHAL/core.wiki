@@ -1,6 +1,7 @@
 #### ** DRAFT **
 
-grblHAL has many extensions and runs on processors/boards that differs significantly from the 8-bit Arduino variants Grbl was originally written for. One major difference is that many cannot be hard reset on connect and that it is not always possible for the controller to send the welcome message on sender connection.
+grblHAL has many extensions and runs on processors/boards that differs significantly from the 8-bit Arduino variants Grbl was originally written for.
+One major difference is that many cannot be hard reset on connect and that it is not always possible for the controller to send the welcome message on sender connection.
 
 This poses some challenges for sender writers that wants to fully support grblHAL.
 
@@ -9,7 +10,9 @@ This poses some challenges for sender writers that wants to fully support grblHA
 When connection to an Arduino based board typically the processor is hard reset leading to a clean startup of the controller.
 Usually this means that the controller is in a well defined state and that it is ready for communication.
 This is no longer true for grblHAL based controllers as some may allow connection over native USB<sup>1</sup> or a network connection.
-A hard reset is usually not possible when a connection via native USB or a network is established as this will result in the connection beeing dropped. Some has a USB <> UART chip for communication that is not wired for a hard reset via DTR or RTS handshake signals. And some grblHAL drivers can also be configured for a MPG/DRO to take control thus blocking all incoming traffic from a sender.
+A hard reset is usually not possible when a connection via native USB or a network is established as this will result in the connection beeing dropped.
+Some has a USB <> UART chip for communication that is not wired for a hard reset via DTR or RTS handshake signals.
+And some grblHAL drivers can also be configured for a MPG/DRO to take control thus blocking all incoming traffic from a sender.
 
 This means that relying on the grbl welcome message beeing output automatically on connect is no longer possible and the startup sequence for a sender has to take this into account. A startup sequence may thus look like this:
 
@@ -63,6 +66,8 @@ The [real time report](Report-extensions#realtime-report) to has been expanded w
 
 ### Single character real-time commands.
 
+* `0x19` \(stop\) is similar to the legacy `0x18` \(reset\) but does not perform a warm reset of the controller leaving more internal states intact.
+
 grblHAL does not support printable single character real-time commands when reading input for $-commands or messages.
 This is to allow these characters in string settings such as passwords, and to stop grbl acting strangely if they appear inside messages.
 However, this solution is not perfect as it depends on the stream input buffer only holding a single block \(or line\) of input at any time. 
@@ -77,11 +82,18 @@ Additional command characters:
 * `0x83` can be used to request a [parser state report](Report-extensions#parser-state-report-extensions), this can be used as a shortcut for `$G`.
 * `0x87` can be used to request a complete real-time report including all elements sent on changes only. If alarm state is active the alarm code is added as a substate to the `Alarm` state.
 * `0x88` can be used to toggle the virtual optional stop switch, available when a physical switch is not available.
+* `0x89` can be used to toggle the virtual single stepping switch, available when a physical switch is not available.
+* `0x8A` can be used to toggle the fan0 on/off, available when the [fans plugin](https://github.com/grblHAL/Plugin_fans) is installed and fan0 is configured. 
+* `0x8B` can be used to toggle MPG mode on/off, available when the [keypad plugin](https://github.com/grblHAL/Plugin_keypad) is installed in UART mode.
+* `0x8C` can be used to toggle auto real time report mode on/off, available when the auto real time report is enabled.
 * `0xA2` can be used to request a PID report when spindle sync is available \(currently debug mode only\).
 * `0xA3` is used to acknowledge a [tool change request](Manual-tool-change-protocol).
 * `0xA4` can be used to toggle the virtual optional probe connected switch, available when a physical switch is not available. NOTE: not yet functional!
 
 Support for these characters is indicated by the presence of `RT+` or `RT-` in the `NEWOPT` tag in the `$I` [response](Report-extensions#controller-information-extensions).
+
+Some drivers support a two character sequence that will hard reset the controller, this is `0x1B` followed by `0x14` \(\<ESC\>\<CTRL T\> on the keyboard\).  
+__NOTE:__ controllers connected to via native USB<sup>1</sup> or network \(telnet or websocket\) will drop the connection on a hard reset. 
 
 ### Parser state
 
@@ -111,4 +123,4 @@ Similarly if "hard limits" is enabled together with "check hard limits at init" 
 Finally if "homing on startup" is enabled alarm state with alarm code 11 is entered and `Homing cycle required` is output. Unlike grbl it is not always possible to use a soft reset to exit this state before homing has been sucessfully completed as configured. This behaviour is dependent on settings.
 
 ---
-2020-12-18
+2023-03-20
