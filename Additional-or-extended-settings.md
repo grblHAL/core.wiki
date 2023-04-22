@@ -7,6 +7,13 @@ Other useful settings related commands:
 `$<n>` where `<n>` is a setting number will output the current value.  
 `$$=<n>` where `<n>` is a setting number will output help for the setting.
 
+Windows users may use the [ioSender Config app](https://github.com/terjeio/ioSender/releases) for setting up the controller,
+this has a UI that presents _all_ available settings in the controller in logical groups with data entry widgets matching the underlying datatype.
+E.g. bitmaps are represented as checkboxes - there is no need to calculate the value to enter. A short description of each setting is also provided.
+
+For those who are using a [WebUI v3](https://github.com/grblHAL/Plugin_WebUI/) enabled controller:
+this can also be used for configuration of all settings and it too has an advanced settings UI.
+
 #### Datatypes:
 ```
 <n> = integer value
@@ -319,4 +326,4 @@ Used in mode 1 and 2 when `$TPW` command is issued and in mode 3 to obtain an in
 $344=\<n\> : Probing seek feed rate, default 200 mm/min.  
 
 ---
-2023-02-19
+2023-04-22
