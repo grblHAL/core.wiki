@@ -46,18 +46,40 @@ M61 - Set current tool
 
 The sender has to support the new [tool change protocol](Manual-tool-change-protocol) if manual tool change is to be used. If not `M6` commands should be handled by the sender or stripped out.
 
-#### Codes available if driver supports them
+#### Codes available if driver or plugins supports them
 
 ```
+G65 - Call macro (not LinuxCNC), available from build 20230507*
 M62-M65 - Digital Output Control
 M66 - Wait on Input
 M67 - Analog Output, Synchronized
 M68 - M68 Analog Output, Immediate
+M99 - Return from macro, optional
 ```
+
+\* Requires [macros](https://github.com/grblHAL/Plugin_I2C_keypad/) and/or [SD card](https://github.com/grblHAL/Plugin_SD_card/) plugin.
+Macros stored on SD card \(or in littlefs\) has to be named _P\<id\>.macro_ where _\<id\>_ is the macro identifier - this has to be a integer value >= 100 and <= 65535.
+<br>If [NGC expression support](http://svn.io-engineering.com/grblHAL/html/config_8h.html#a074bb186272080e7339b1d01e4f7c3ba) is enabled word values are passed as variables:
+
+| Word | Variable | Word | Variable | Word | Variable |
+|------|----------|------|----------|------|----------|
+|  A   | #1       |  I   | #4       |  T   | #20      |
+|  B   | #2       |  J   | #5       |  U   | #21      |
+|  C   | #3       |  K   | #6       |  V   | #22      |
+|  D   | #7       |  M   | #13      |  W   | #23      |
+|  E   | #8       |  Q   | #17      |  X   | #24      |
+|  F   | #9       |  R   | #18      |  Y   | #25      |
+|  H   | #11      |  S   | #19      |  Z   | #26      |
+
+Syntax: `G65 P<id> (A- B- C- ...)` 
+
+__NOTES:__ Nesting macro calls is not allowed. Axis words `ABC` and `UVW` are only available if the corresponding axes are enabled.
+
+---
 
 **NOTE:** use the new codes with caution, they have not undergone extensive testing!
  
 **NOTE:** the HAL has entry points for driver specific M-codes and setting handling, this makes it fairly easy to extend grblHAL - this without changing the core code.
 
 ---
-2020-09-30
+2023-05-07
