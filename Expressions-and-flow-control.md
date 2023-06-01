@@ -23,27 +23,27 @@ __NOTES:__ Nesting macro calls is currently not allowed. Axis words `ABC` and `U
 
 ### Numbered parameters (variables)
 
-| Parameters  | Usage                                                   | Persistent              |
-|-------------|---------------------------------------------------------|-------------------------|
-| 31 - 5000   | User defined parameters, defaults to 0.                 | No                      |
-| 5061 - 5069 | Coordinates of a G38 probe result \(X, Y Z, ...\) .     | No                      |
-| 5070        | G38.3 and G38.5 probe result: 1 if successful, 0 if not.| No                      |
-| 5161 - 5169 | G28 coordinates \(X, Y Z, ...\).                        | Yes                     |
-| 5181 - 5189 | G30 coordinates \(X, Y Z, ...\).                        | Yes                     |
-| 5210        | 1 if G92 offset active, 0 if not.                       | Depends on $384 setting |
-| 5211 - 5219 | G92 offset \(X, Y Z, ...\).                             | Depends on $384 setting |
-| 5220        | Coordinate system number for G54 - G59.3, 1 - 9.        | Yes                     |
-| 5221 - 5229 | Coordinate system 1, for G54 \(X, Y Z, ...\).           | Yes                     |
-| 5241 - 5249 | Coordinate system 2, for G55 \(X, Y Z, ...\).           | Yes                     |
-| 5261 - 5269 | Coordinate system 3, for G56 \(X, Y Z, ...\).           | Yes                     |
-| 5281 - 5289 | Coordinate system 4, for G57 \(X, Y Z, ...\).           | Yes                     |
-| 5301 - 5319 | Coordinate system 5, for G58 \(X, Y Z, ...\).           | Yes                     |
-| 5321 - 5329 | Coordinate system 6, for G59 \(X, Y Z, ...\).           | Yes                     |
-| 5341 - 5349 | Coordinate system 7, for G59.1 \(X, Y Z, ...\).         | Yes                     |
-| 5361 - 5369 | Coordinate system 8, for G59.2 \(X, Y Z, ...\).         | Yes                     |
-| 5381 - 5389 | Coordinate system 9, for G59.3 \(X, Y Z, ...\).         | Yes                     |
-| 5399        | Result from last M66, wait for input. -1 if timed out.  | No                      |
-| 5420 - 5427 | Current position including all offsets \(X, Y Z, ...\). | Yes                     |
+| Parameters  | Usage                                                    | Persistent              |
+|-------------|----------------------------------------------------------|-------------------------|
+| 31 - 5000   | User defined parameters, defaults to 0.                  | No                      |
+| 5061 - 5069 | Coordinates of a G38 probe result \(X, Y, Z, ...\) .     | No                      |
+| 5070        | G38.3 and G38.5 probe result: 1 if successful, 0 if not. | No                      |
+| 5161 - 5169 | G28 coordinates \(X, Y, Z, ...\).                        | Yes                     |
+| 5181 - 5189 | G30 coordinates \(X, Y, Z, ...\).                        | Yes                     |
+| 5210        | 1 if G92 offset active, 0 if not.                        | Depends on $384 setting |
+| 5211 - 5219 | G92 offset \(X, Y, Z, ...\).                             | Depends on $384 setting |
+| 5220        | Coordinate system number for G54 - G59.3, 1 - 9.         | Yes                     |
+| 5221 - 5229 | Coordinate system 1, for G54 \(X, Y, Z, ...\).           | Yes                     |
+| 5241 - 5249 | Coordinate system 2, for G55 \(X, Y, Z, ...\).           | Yes                     |
+| 5261 - 5269 | Coordinate system 3, for G56 \(X, Y, Z, ...\).           | Yes                     |
+| 5281 - 5289 | Coordinate system 4, for G57 \(X, Y, Z, ...\).           | Yes                     |
+| 5301 - 5319 | Coordinate system 5, for G58 \(X, Y, Z, ...\).           | Yes                     |
+| 5321 - 5329 | Coordinate system 6, for G59 \(X, Y, Z, ...\).           | Yes                     |
+| 5341 - 5349 | Coordinate system 7, for G59.1 \(X, Y, Z, ...\).         | Yes                     |
+| 5361 - 5369 | Coordinate system 8, for G59.2 \(X, Y, Z, ...\).         | Yes                     |
+| 5381 - 5389 | Coordinate system 9, for G59.3 \(X, Y, Z, ...\).         | Yes                     |
+| 5399        | Result from last M66, wait for input. -1 if timed out.   | No                      |
+| 5420 - 5427 | Current position including all offsets \(X, Y, Z, ...\). | No                     |
 
 ### Predefined named parameters (variables)
 
@@ -153,21 +153,21 @@ __NOTES:__ Nesting macro calls is currently not allowed. Axis words `ABC` and `U
 
 ### Flow control statements
 
-| Statement       | File macro | Streamed G-Code | Comment                                                 |
-|-----------------|------------|-----------------|---------------------------------------------------------|
-| if \<expr\>     | yes        | yes             |                                                         |
-| elseif \<expr\> | yes        | yes             |                                                         |
-| else            | yes        | yes             |                                                         |
-| endif           | yes        | yes             |                                                         |
-| do              | yes        | yes             |                                                         |
-| continue        | yes        | no              |                                                         |
-| break           | yes        | no              |                                                         |
-| while \<expr\>  | yes        | no              |                                                         |
-| endwhile        | yes        | no              |                                                         |
-| repeat \<expr\> | yes        | no              |                                                         |
-| return \[<expr\>] | yes        | no              |                                                       |                                           |
-| alarm  \<expr\> | yes        | no              | \<expr\> must evaluate to a valid alarm code<sup>2/sup> |
-| error  \<expr\> | yes        | no              | \<expr\> must evaluate to a valid error code<sup>2/sup> |
+| Statement         | File macro | Streamed G-Code | Comment                                                  |
+|-------------------|------------|-----------------|----------------------------------------------------------|
+| if \<expr\>       | yes        | yes             |                                                          |
+| elseif \<expr\>   | yes        | yes             |                                                          |
+| else              | yes        | yes             |                                                          |
+| endif             | yes        | yes             |                                                          |
+| do                | yes        | yes             |                                                          |
+| continue          | yes        | no              |                                                          |
+| break             | yes        | no              |                                                          |
+| while \<expr\>    | yes        | no              |                                                          |
+| endwhile          | yes        | no              |                                                          |
+| repeat \<expr\>   | yes        | no              |                                                          |
+| return \[<expr\>] | yes        | no              |                                                          |                                           |
+| alarm  \<expr\>   | yes        | no              | \<expr\> must evaluate to a valid alarm code<sup>2</sup> |
+| error  \<expr\>   | yes        | no              | \<expr\> must evaluate to a valid error code<sup>2</sup> |
 
 <sup>2</sup> grblHAL specific extension.
 
