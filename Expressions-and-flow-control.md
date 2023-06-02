@@ -1,11 +1,33 @@
 grblHAL supports [parameters](https://linuxcnc.org/docs/html/gcode/overview.html#_parameters), [expressions](https://linuxcnc.org/docs/html/gcode/overview.html#gcode:expressions) and
 [flow control](http://www.linuxcnc.org/docs/html/gcode/o-code.html#ocode:looping), LinuxCNC style \(with some limitations\), if enabled
 in the [config file](https://github.com/grblHAL/core/blob/ce7c3592b45fe9b5b1909f22cced15201bc72da6/config.h#L481-L497)
-or in builds made with the [Web Builder](http://svn.io-engineering.com:8080/) when _RS274 NGC expression support_ is enabled in the _Advanced features_ tab..
+or in builds made with the [Web Builder](http://svn.io-engineering.com:8080/) when _RS274 NGC expression support_ is enabled in the _Advanced features_ tab.
 
 [Flow control](#flow-control-statements) is limited if streaming G-code from a sender, full support is only available in macros stored on a SD card or in the littlefs filing system.
 
-### Numbered parameters passed as arguments to G65 macro call
+### Discussion
+
+Follow or comment in [this discussion](https://github.com/grblHAL/core/discussions/309) if you want to know more.
+
+### Debugging
+
+To aid debugging a special comment has been made available, output is controlled by setting $534 - set to 1 to enable 0 to disable \(default\).
+Numbered and named parameters referenced will be substituted in the generated output, an example:
+
+`(debug, metric mode: #<_metric>, coord system: #5220)`
+
+outputs
+
+`[MSG:metric mode on: 1.000000, coord system: 1.000000]`
+
+when metric mode \(G21\) is on and the current coordinate system is G54.
+
+### Parameters (variables)
+
+All predefined parameters defined in NIST RS274NGC version 3 (ref section 3.2.1) are implemented.  
+Most additional predefined parameters defined by LinuxCNC (ref section 5.2.3.1) are implemented.
+
+#### Numbered parameters passed as arguments to G65 macro call
 
 | Word | Variable | Word | Variable | Word | Variable |
 |------|----------|------|----------|------|----------|
@@ -21,7 +43,7 @@ Syntax: `G65 P<id> (A- B- C- ...)`
 
 __NOTES:__ Nesting macro calls is currently not allowed. Axis words `ABC` and `UVW` are only available if the corresponding axes are enabled.
 
-### Numbered parameters (variables)
+#### Numbered parameters
 
 | Parameters  | Usage                                                    | Persistent              |
 |-------------|----------------------------------------------------------|-------------------------|
@@ -45,7 +67,7 @@ __NOTES:__ Nesting macro calls is currently not allowed. Axis words `ABC` and `U
 | 5399        | Result from last M66, wait for input. -1 if timed out.   | No                      |
 | 5420 - 5427 | Current position including all offsets \(X, Y, Z, ...\). | No                     |
 
-### Predefined named parameters (variables)
+#### Predefined named parameters
 
 | Name                 | Usage                                                   | Comment                   |
 |----------------------|---------------------------------------------------------|---------------------------|
@@ -172,4 +194,4 @@ __NOTES:__ Nesting macro calls is currently not allowed. Axis words `ABC` and `U
 <sup>2</sup> grblHAL specific extension.
 
 ---
-2023-06-01
+2023-06-02
