@@ -110,7 +110,7 @@ __NOTES:__ Nesting macro calls is currently not allowed. Axis words `ABC` and `U
 | _b                   | Current B coordinate including all offsets.             | Same as #5424.            |
 | _c                   | Current C coordinate including all offsets.             | Same as #5425.            |
 | _u                   | Current U coordinate including all offsets.             | Same as #5426.            |
-| _v                   | Current U coordinate including all offsets.             | Same as #5427.            |
+| _v                   | Current V coordinate including all offsets.             | Same as #5427.            |
 | _w                   | Current W coordinate including all offsets.             | Same as #5428.            |
 | _current_tool        | Number of the tool in the spindle.                      | Same as #5400.            |
 | _current_pocket      | Always 0.                                               |                           |
@@ -181,7 +181,7 @@ __NOTES:__ Nesting macro calls is currently not allowed. Axis words `ABC` and `U
 | elseif \<expr\>   | yes        | yes             |                                                          |
 | else              | yes        | yes             |                                                          |
 | endif             | yes        | yes             |                                                          |
-| do                | yes        | yes             |                                                          |
+| do                | yes        | no              |                                                          |
 | continue          | yes        | no              |                                                          |
 | break             | yes        | no              |                                                          |
 | while \<expr\>    | yes        | no              |                                                          |
@@ -194,4 +194,4 @@ __NOTES:__ Nesting macro calls is currently not allowed. Axis words `ABC` and `U
 <sup>2</sup> grblHAL specific extension.
 
 ---
-2023-06-02
+2023-08-07
