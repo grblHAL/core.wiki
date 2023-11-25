@@ -29,9 +29,10 @@ __Note:__ Automatic touch off mode and the `$TPW` command requires an initial to
 
 #### System commands:
 
-`$TLR` command is a shorthand for `T`ool `L`ength `R`eference. Used to set the initial tool length reference.
+`$TLR` command is a shorthand for `T`ool `L`ength `R`eference. Used to set the initial tool length reference after a sucessful probe.
+If issued before a successful probe, or after a failed one, any current tool length reference is cleared. 
 
 `$TPW` command is a shorthand for `T`ool `P`robe `W`orkpiece. This command is only available in mode 1 and 2 and is used to start a probing sequence in order to change the dynamic tool offset for the new tool. It requires a tool length sensor of some form, typically on the workpiece itself.
 
 ---
-2020-09-30
+2023-01-06

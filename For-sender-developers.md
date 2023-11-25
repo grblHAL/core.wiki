@@ -95,6 +95,13 @@ Support for these characters is indicated by the presence of `RT+` or `RT-` in t
 Some drivers support a two character sequence that will hard reset the controller, this is `0x1B` followed by `0x14` \(\<ESC\>\<CTRL T\> on the keyboard\).  
 __NOTE:__ controllers connected to via native USB<sup>1</sup> or network \(telnet or websocket\) will drop the connection on a hard reset. 
 
+### Line terminator handling \(EOL\)
+
+grblHAL will interpret CRLF \(`\r\n`\) and LFCR \(`\n\r`\) pairs as a single line terminator unlike legacy Grbl that will interpret them as two.
+
+To avoid issues, and reduce transmission overhead, it is best to use a single character as a line terminator -
+and to keep its use consistent throughout the application.
+
 ### Parser state
 
 The [parser state response](Report-extensions#parser-state-report-extensions) to the `$G` command has been expanded with the new G- and M-codes grblHAL supports as well as some missing from the original.
@@ -123,4 +130,4 @@ Similarly if "hard limits" is enabled together with "check hard limits at init" 
 Finally if "homing on startup" is enabled alarm state with alarm code 11 is entered and `Homing cycle required` is output. Unlike grbl it is not always possible to use a soft reset to exit this state before homing has been sucessfully completed as configured. This behaviour is dependent on settings.
 
 ---
-2023-03-20
+2023-11-25
