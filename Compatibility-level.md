@@ -1,10 +1,10 @@
 ## Compatibility levels
 
-Compatibilty level is a compile time configuration that can be set in [grbl/config.h](https://github.com/grblHAL/core/blob/909b7f9eed116c10d3f87a25e425aa1ca96c21dd/config.h#L75-L91) or selected in the [Web Builder](http://svn.io-engineering.com:8080/) _Advanced features_, default value is:
+Compatibilty level is a compile time configuration that can be set in [grbl/config.h](https://github.com/grblHAL/core/blob/909b7f9eed116c10d3f87a25e425aa1ca96c21dd/config.h#L75-L91) or selected in the [Web Builder](http://svn.io-engineering.com:8080/) _Advanced features_ tab, default value is:
 
 `#define COMPATIBILITY_LEVEL 0`
 
-It can used to disable new features in grblHAL that may cause some senders to behave strangely or refusing to work at all.
+It can be used to disable new features in grblHAL that may cause some senders to behave strangely or refusing to work at all.
 
 |                                         | 0 | 1 | 2 | 3 | 4 | 5 | 6 | 7 | 8 | 9 | 10 |
 |-----------------------------------------|---|---|---|---|---|---|---|---|---|---|----|
@@ -32,7 +32,7 @@ It can used to disable new features in grblHAL that may cause some senders to be
 * `$21` - bit 0 allowed.
 * `$22` - bit 0 allowed.
 
-<sup>3</sup> `$+` can be used to report all settings regardless of compatibility mode.
+<sup>3</sup> `$+` can be used to report all settings regardless of compatibility level.
 
 __NOTE:__ Compatibility level 3 - 9 is currently undefined and will behave as if level 2 is selected. Set compatibility level to 10 to disable all extensions.
 

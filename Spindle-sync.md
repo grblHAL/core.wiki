@@ -15,7 +15,7 @@ Spindle synced motion requires an encoder with two outputs, one generating one p
 
 ### Tuning:
 
-The position of the controlled point \(tooltip\) is constatly adjusted to keep it in sync with the angular position of the spindle.
+The position of the controlled point \(tooltip\) is constantly adjusted to keep it in sync with the angular position of the spindle.
 This is done via a PID control loop which has to be "tuned" to match the dynamic properties of the machine.
 
 [ioSender](https://github.com/terjeio/ioSender) has a PID tuning tab for visualizing the system behaviour which greatly simplifies this task.

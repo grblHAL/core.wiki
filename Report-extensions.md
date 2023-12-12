@@ -222,6 +222,48 @@ __NOTE:__ This may change in future versions to include offsets for all axes. Se
 Outputs a list of pin mappings, processor pin designation -> named pin function.  
 __NOTE:__ This list may not be 100% accurate in that some pins may be missing from the list, depending on the driver and/or the board map used.
 
+#### Spindles
+
+Spindles can be enumerated with the `$SPINDLES` or `$SPINDLESH` system commands. Response is one line for each spindle, last line is `ok`.
+
+The `$SPINDLES` outputs spindle information in human readable format.
+
+`<id> <name> {<info>}`
+
+* `<id>` - spindle id, allocated at registration.
+* `<name>` - name of spindle.
+* `<info>` - optional spindle information, depending on controller configuration:  
+`, enabled as spindle <n>` where `<n>` is the spindle number.  
+`, active` designates the spindle as currentlyy active.
+
+`0 - PWM`  
+`0 - PWM, enabled as spindle 0, active`
+
+The `$SPINDLESH` outputs spindle information in machine readable format.
+
+`[SPINDLE:<id>|<spindle number>|<type>|<capabilities>|<name>{|<min RPM>,<max RPM>}]`
+
+* `<id>` - spindle id, allocated at registration.
+* `<spindle number>` - used for M104P\<n\> or $\<n\> command/parameters, if spindle is not enabled `-` is reported.
+* `<type>` - spindle type identifier, see the [spindle_type_t enum in spindle_control.h](https://github.com/grblHAL/core/blob/master/spindle_control.h) for valid values.
+* `<capabilities>` - spindle capabilities as a string consisting of the following characters:  
+`*` - spindle is the currently active spindle.  
+`S` - spindle at speed state is supported.  
+`D` - direction control is supported.  
+`L` - laser mode is supported.  
+`P` - PID RPM control is supported.  
+`I` - PWM output inversion is supported.  
+`R` - RPM range limits is supported. Either read from settings or from the spindle controller.  
+`V` - variable speed is supported.  
+`E` - spindle encoder data is supported \(actual RPM, angular position etc.\).
+* `<name>` - name of spindle.
+* `<min RPM>` - minimum RPM supported.
+* `<max RPM>` - maximum RPM supported.
+
+__NOTE:__ the min/max RPM elements are optional and will not be added to the output unless the spindle has been initialized.
+
+`[SPINDLE:0|0|0|*DLIRV|PWM|0.0,1000.0]`
+
 ## Code sets and enumerations
 
 Code sets and translations can be fetched from the controller, superseding the use of files that has to be kept in sync.
@@ -306,7 +348,6 @@ __`$ESH` formatted__ \(from build 20210819\):
 Outputs settings information in grblHAL tab-separated format.
 Output is intended for sender use.
 
-
 #### Setting groups
 
 Setting groups can be enumerated with the `$EG` system command. Response is one line for each group, last line is `ok`.
@@ -317,4 +358,4 @@ Setting groups are hierachical and can be used for presenting settings in a grou
 `[SETTINGGROUP:1|0|General]`
 
 ---
-2023-02-23
+2023-12-10
