@@ -225,6 +225,8 @@ __NOTE:__ This may change in future versions to include offsets for all axes. Se
 
 `[TLR:<tool length reference offset>]`
 
+#### Pins
+
 `$pins` - enumerate pins.
 
 Outputs a list of pin mappings, processor pin designation -> named pin function.  
