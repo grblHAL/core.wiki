@@ -234,7 +234,7 @@ __NOTE:__ This list may not be 100% accurate in that some pins may be missing fr
 
 `$pinstate` - enumerate auxillary pins with current state and capabilities in machine readable format:
 
-`[PINSTATE:<type>|<description>|<id>|<mode>|<capability>|<state>]`
+`[PINSTATE:<type>|<description>|<id>|<mode>|<capabilities>|<state>]`
 
 * `<type>` - string designating the type: `AIN` - analog in, `AOUT` - analog out, `DIN` - digital in, `DOUT` - digital out.
 
@@ -243,7 +243,7 @@ __NOTE:__ This list may not be 100% accurate in that some pins may be missing fr
 * `<id>` - numeric id, used internally.
 
 * `<mode>` - current mode as a string consisting of the following characters:  
-In the first position:  
+For digital pins, in the first position:  
 `I` - inverted.  
 `N` - normal or non inverted.  
 In the second position, digital input pins only:  
@@ -258,11 +258,14 @@ In the third position, digital input pins only:
 `H` - high state interrupt interrupt enabled.  
 `L` - low state interrupt enabled.  
 `R` - rising edge enabled.  
+For analog input pins this element is left empty.  
+For analog output pins a single character:  
+`N` - normal \(DAC\) mode enabled.  
+`P` - PWM mode enabled.  
+`S` - PWM servo mode enabled.
 
-For analog pins this element is left empty.
-
-* `<capability>` - current mode as a string consisting of the following characters:  
-In the first position:  
+* `<capabilities>` - capabilities as a string consisting of the following characters:  
+For digital pins, in the first position:  
 `-` - inversion not available.  
 `I` - inversion available.  .  
 In the second position, digital input pins only:  
@@ -278,8 +281,11 @@ In the third position, digital input pins only:
 `H` - high state interrupt interrupt available.  
 `L` - low state interrupt available.  
 `R` - rising edge available.  
-
-For analog pins this element is left empty.
+For analog input pins this element is left empty.  
+For analog output pins a single character:  
+`N` - normal \(DAC\) mode available.  
+`P` - PWM mode available.  
+`S` - PWM servo mode available. This typically requires a plugin that reconfigures PWM capable pins.
 
 * `<state>` - current state. For digital pins `0` or `1` for low and high respectively, for analog pins the input or output value.  
 If the driver does not support reading the state `?` is reported.
