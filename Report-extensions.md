@@ -48,6 +48,7 @@ Enhanced element `|Pn:<signals>`
 `T` - Optional program stop switch asserted, new  
 `M` - Motor warning, new - was `W` in builds <= 20220922  
 `F` - Motor fault, new - was `M` in builds <= 20220922
+`Q` - Single step blocks asserted, new in builds >= 20240110
 
 Enhanced element `|A:<accessory status`  
 `<accessory status>` is a string containing any of the following letters:
@@ -157,6 +158,13 @@ A fourth line with firmware name added:
 
 `[FIRMWARE:grblHAL]`
 
+A fifth line with enabled input signals added:  
+
+`[SIGNALS:<signals>]`
+
+where `<signals>` is the same signal letters used for the `|Pn:<signals>` element in the realtime report.  
+Added in builds >= 20231228.
+
 If auxilary inputs or outputs are available number of ports is added, e.g:
 
 `[AUX IO:3,1,0,0]`
@@ -221,6 +229,58 @@ __NOTE:__ This may change in future versions to include offsets for all axes. Se
 
 Outputs a list of pin mappings, processor pin designation -> named pin function.  
 __NOTE:__ This list may not be 100% accurate in that some pins may be missing from the list, depending on the driver and/or the board map used.
+
+`$pinstate` - enumerate auxillary pins with current state and capabilities in machine readable format:
+
+`[PINSTATE:<type>|<description>|<id>|<mode>|<capability>|<state>]`
+
+* `<type>` - string designating the type: `AIN` - analog in, `AOUT` - analog out, `DIN` - digital in, `DOUT` - digital out.
+
+* `<description>` - string, may be set by plugin code. If the pin is available for use via M62-M68 it is labeled `P<n>` or `E<n>` where `<n>` is the port number.
+
+* `<id>` - numeric id, used internally.
+
+* `<mode>` - current mode as a string consisting of the following characters:  
+In the first position:  
+`I` - inverted.  
+`N` - normal or non inverted.  
+In the second position, digital input pins only:  
+`-` - floating.  
+`D` - pulldown enabled.  
+`U` - pullup enabled.  
+__NOTE:__ this is the internal MCU state, not at the board physical pin connection.   
+In the third position, digital input pins only:  
+`-` - interrupt disabled.  
+`C` - change interrupt enabled.  
+`F` - falling edge interrupt enabled.  
+`H` - high state interrupt interrupt enabled.  
+`L` - low state interrupt enabled.  
+`R` - rising edge enabled.  
+
+For analog pins this element is left empty.
+
+* `<capability>` - current mode as a string consisting of the following characters:  
+In the first position:  
+`-` - inversion not available.  
+`I` - inversion available.  .  
+In the second position, digital input pins only:  
+`-` - pull up/down not available.  
+`B` - both pull up/down available.   
+`D` - pulldown available.  
+`U` - pullup available.    
+In the third position, digital input pins only:  
+`-` - not interrupt capable.  
+`A` - all interrupt modes are avaiable.  
+`C` - change interrupts \(rising/falling\) available.  
+`F` - falling edge interrupt available.  
+`H` - high state interrupt interrupt available.  
+`L` - low state interrupt available.  
+`R` - rising edge available.  
+
+For analog pins this element is left empty.
+
+* `<state>` - current state. For digital pins `0` or `1` for low and high respectively, for analog pins the input or output value.  
+If the driver does not support reading the state `?` is reported.
 
 #### Spindles
 
@@ -358,4 +418,4 @@ Setting groups are hierachical and can be used for presenting settings in a grou
 `[SETTINGGROUP:1|0|General]`
 
 ---
-2023-12-10
+2024-02-01
