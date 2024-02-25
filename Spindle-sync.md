@@ -6,11 +6,11 @@ Spindle synced motion requires an encoder with two outputs, one generating one p
 
 `$32` Mode of operation. This has to be set to 2 - lathe mode.  
 `$38` Spindle PPR. Set to number of pulses per revolution \(PPR\) from the encoder.  
-`$80` Spindle P gain. Control loop P gain. Typically set to 1 or more at the start of tuning.  
-`$81` Spindle I gain. Control loop I gain. Typically set to a small value, start with 0 or 0.005.  
-`$82` Spindle D gain. Control loop D gain. Typically set to 0.  
-`$84` Spindle max error.  
-`$85` Spindle max I error.  
+`$90` Spindle P gain. Control loop P gain. Typically set to 1 or more at the start of tuning.  
+`$91` Spindle I gain. Control loop I gain. Typically set to a small value, start with 0 or 0.005.  
+`$92` Spindle D gain. Control loop D gain. Typically set to 0.  
+`$94` Spindle max error.  
+`$95` Spindle max I error.  
 `$341` Spindle at speed tolerance. Percent allowed deviation from progammed speed that is acceptable. If set to 0 ensure that the spindle has spun up before commanding spindle synced moves, e.g. by a `G4` command.  
 
 ### Tuning:
@@ -66,4 +66,4 @@ An example from after tuning my 0-10V controlled VFD by just changing the `$35` 
 
 
 ---
-2023-06-05
+2024-02-25
