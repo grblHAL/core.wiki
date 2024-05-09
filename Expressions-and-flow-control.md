@@ -43,6 +43,14 @@ Syntax: `G65 P<id> (A- B- C- ...)`
 
 __NOTES:__ Nesting macro calls is currently not allowed. Axis words `ABC` and `UVW` are only available if the corresponding axes are enabled.
 
+#### Inbuilt G65 macros
+
+`G65P1Q<n>` - read numeric setting value. `<n>` is setting number.
+
+`G65P2Q<tool>R<axis>` - read tool offset from tool table. `<tool>` is tool number, `<axis>` is axis number: 0 = X, 1 = Y, ...
+
+Inbuilt macros sets the `_value_returned` parameter to 1 if a value is returned, the value is then stored in the `_value` parameter.
+
 #### Numbered parameters
 
 | Parameters  | Usage                                                    | Persistent              |
@@ -65,7 +73,8 @@ __NOTES:__ Nesting macro calls is currently not allowed. Axis words `ABC` and `U
 | 5361 - 5369 | Coordinate system 8, for G59.2 \(X, Y, Z, ...\).         | Yes                     |
 | 5381 - 5389 | Coordinate system 9, for G59.3 \(X, Y, Z, ...\).         | Yes                     |
 | 5399        | Result from last M66, wait for input. -1 if timed out.   | No                      |
-| 5420 - 5427 | Current position including all offsets \(X, Y, Z, ...\). | No                     |
+| 5420 - 5427 | Current position including all offsets \(X, Y, Z, ...\). | No                      |
+| 5599        | Debug output, 1 if enabled else 0.                       | Yes                     |
 
 #### Predefined named parameters
 
@@ -194,4 +203,4 @@ __NOTES:__ Nesting macro calls is currently not allowed. Axis words `ABC` and `U
 <sup>2</sup> grblHAL specific extension.
 
 ---
-2023-08-07
+2024-05-08
