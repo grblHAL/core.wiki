@@ -54,6 +54,7 @@ M62-M65 - Digital Output Control
 M66 - Wait on Input
 M67 - Analog Output, Synchronized
 M68 - M68 Analog Output, Immediate
+M70-M73 - Save and restore modal state
 M99 - Return from macro, optional
 ```
 
@@ -73,7 +74,7 @@ Macros stored on SD card \(or in littlefs\) has to be named _P\<id\>.macro_ wher
 
 Syntax: `G65 P<id> (A- B- C- ...)` 
 
-__NOTES:__ Nesting macro calls is not allowed. Axis words `ABC` and `UVW` are only available if the corresponding axes are enabled.
+__NOTES:__ Axis words `ABC` and `UVW` are only available if the corresponding axes are enabled.
 
 ---
 
@@ -82,4 +83,4 @@ __NOTES:__ Nesting macro calls is not allowed. Axis words `ABC` and `UVW` are on
 **NOTE:** the HAL has entry points for driver specific M-codes and setting handling, this makes it fairly easy to extend grblHAL - this without changing the core code.
 
 ---
-2023-05-07
+2024-05-27
