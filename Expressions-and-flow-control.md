@@ -45,11 +45,18 @@ __NOTES:__ Axis words `ABC` and `UVW` are only available if the corresponding ax
 
 #### Inbuilt G65 macros
 
-`G65P1Q<n>` - read numeric setting value. `<n>` is setting number.
+`G65P1Q<n>` - read numeric setting value. `<n>` is the setting number.
 
-`G65P2Q<tool>R<axis>` - read tool offset from tool table. `<tool>` is tool number, `<axis>` is axis number: 0 = X, 1 = Y, ...
+`G65P2Q<tool>R<axis>` - read tool offset from tool table. `<tool>` isthe tool number, `<axis>` is the axis number: 0 = X, 1 = Y, ...
 
-Inbuilt macros sets the `_value_returned` parameter to 1 if a value is returned, the value is then stored in the `_value` parameter.
+`G65P3I<n>[S<m>]` - get parameter value. `<n>` is parameter number. The optional `S` word can be used to set parameter `<m>` = `<n>`,
+if not given the returned value is stored in the `_value` parameter.  
+
+`G65P3I<n>Q<value>` - set parameter value. `<n>` is the parameter number, `<value>` is the value to set it to.
+
+The reasoning behind having the P3 macro is that it can be used to simulate arrays, this since `<n>` and `<m>` can both be expressions.
+
+__NOTE:__ Inbuilt macros will set the `_value_returned` parameter to `1` if a value is returned, the value is then stored in the `_value` parameter.
 
 #### Numbered parameters
 
@@ -206,4 +213,4 @@ Inbuilt macros sets the `_value_returned` parameter to 1 if a value is returned,
 <sup>2</sup> grblHAL specific extension.
 
 ---
-2024-05-22
+2024-09-21
