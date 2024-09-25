@@ -21,7 +21,10 @@ Again similar to mode 1 above, the difference is when the cycle start command is
 Record the tool number and ignore `M6`.
 
 * __Automatic tool change \(ATC\)__  
-This mode is fully transparent to the sender and is driver/plugin specific. Currently there are no publicly available implementations, however I am experimenting with a low cost version for my mini mill that I might publish later as a separate project.
+This mode is fully transparent to the sender and is dependent on either plugin code written in C or macro based.  
+Macro based ATC implementations requires [expression and flow control](https://github.com/grblHAL/core/wiki/Expressions-and-flow-control)
+and [SD card and/or littlefs](https://github.com/grblHAL/Plugin_SD_card/) enabled in the controller.
+
 
 __Note:__ Mode 1 - 3 is available from build 20200805, mode 4 from build 20200929. [Setting](Additional-or-extended-settings#Manual-tool-change-settings) `$341` is used to set the mode and settings `$342` - `$344` for probing distance and feed rates. 
 
@@ -35,4 +38,4 @@ If issued before a successful probe, or after a failed one, any current tool len
 `$TPW` command is a shorthand for `T`ool `P`robe `W`orkpiece. This command is only available in mode 1 and 2 and is used to start a probing sequence in order to change the dynamic tool offset for the new tool. It requires a tool length sensor of some form, typically on the workpiece itself.
 
 ---
-2023-01-06
+2024-09-25
