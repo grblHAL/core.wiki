@@ -9,10 +9,26 @@ or in builds made with the [Web Builder](http://svn.io-engineering.com:8080/) wh
 
 Follow or comment in [this discussion](https://github.com/grblHAL/core/discussions/309) if you want to know more.
 
-### Debugging
+### Comments with parameter substitution
 
-To aid debugging a special comment has been made available, output is controlled by setting $534 - set to 1 to enable 0 to disable \(default\).
-Numbered and named parameters referenced will be substituted in the generated output, an example:
+Numbered and named parameters referenced in the comment string will be substituted in the generated output.
+
+`(print, ...)`
+
+Example:
+
+`(print, metric mode: #<_metric>, coord system: #5220)`
+
+outputs
+
+`[MSG:metric mode on: 1, coord system: 1]`
+
+when metric mode \(G21\) is on and the current coordinate system is G54.
+
+`(debug, ...)`
+
+Output from this comment is controlled by setting `$534` - set to `1` to enable `0` to disable \(default\).  
+Example:
 
 `(debug, metric mode: #<_metric>, coord system: #5220)`
 
@@ -21,6 +37,24 @@ outputs
 `[MSG:metric mode on: 1, coord system: 1]`
 
 when metric mode \(G21\) is on and the current coordinate system is G54.
+
+### Generate error with user defined message
+
+`(abort, ...)`
+
+This will output the supplied message followed by raising error `253` thus terminating any running gcode.
+
+Example:
+```
+#200=123.456
+...
+(abort, Something went wrong, parameter 200=#200)`
+```
+outputs
+```
+(MSG:Error: Something went wrong, parameter 200=123.456)
+error:253
+```
 
 ### Parameters (variables)
 
@@ -128,6 +162,15 @@ __NOTE:__ Inbuilt macros will set the `_value_returned` parameter to `1` if a va
 | _u                   | Current U coordinate including all offsets.                 | Same as #5426.            |
 | _v                   | Current V coordinate including all offsets.                 | Same as #5427.            |
 | _w                   | Current W coordinate including all offsets.                 | Same as #5428.            |
+| _abs_x               | Current absolute X coordinate (G53).                        |                           |
+| _abs_y               | Current absolute Y coordinate (G53).                        |                           |
+| _abs_z               | Current absolute Z coordinate (G53).                        |                           |
+| _abs_a               | Current absolute A coordinate (G53).                        |                           |
+| _abs_b               | Current absolute B coordinate (G53).                        |                           |
+| _abs_c               | Current absolute C coordinate (G53).                        |                           |
+| _abs_u               | Current absolute U coordinate (G53).                        |                           |
+| _abs_v               | Current absolute V coordinate (G53).                        |                           |
+| _abs_w               | Current absolute W coordinate (G53).                        |                           |
 | _current_tool        | Number of the tool in the spindle.                          | Same as #5400.            |
 | _current_pocket      | Always 0.                                                   |                           |
 | _selected_tool       | Current value of T.                                         | Default -1.               |
@@ -171,22 +214,22 @@ __NOTE:__ Inbuilt macros will set the `_value_returned` parameter to `1` if a va
 
 ### Functions
 
-| Name           | Result                        |
-|----------------|-------------------------------|
-| ABS[arg]       | Absolute value                |
-| ACOS[arg]      | Inverse cosine                |
-| ASIN[arg]      | Inverse sine                  |
-| ATAN[arg][arg] | Four quadrant inverse tangent |
-| COS[arg]       | Cosine                        |
-| EXISTS[arg]    | Named parameter exists        |
-| EXP[arg]       | e raised to the given power   |
-| FIX[arg]       | Round down to integer         |
-| FUP[arg]       | Round up to integer           |
-| LN[arg]        | Base-e logarithm              |
-| ROUND[arg]     | Round to nearest integer      |
-| SIN[arg]       | Sine                          |
-| SQRT[arg]      | Square root                   |
-| TAN[arg]       | Tanget                        |
+| Name            | Result                        |
+|-----------------|-------------------------------|
+| ABS[arg]        | Absolute value                |
+| ACOS[arg]       | Inverse cosine                |
+| ASIN[arg]       | Inverse sine                  |
+| ATAN[arg]/[arg] | Four quadrant inverse tangent |
+| COS[arg]        | Cosine                        |
+| EXISTS[arg]     | Named parameter exists        |
+| EXP[arg]        | e raised to the given power   |
+| FIX[arg]        | Round down to integer         |
+| FUP[arg]        | Round up to integer           |
+| LN[arg]         | Base-e logarithm              |
+| ROUND[arg]      | Round to nearest integer      |
+| SIN[arg]        | Sine                          |
+| SQRT[arg]       | Square root                   |
+| TAN[arg]        | Tanget                        |
 
 
 ### Flow control statements
@@ -213,4 +256,4 @@ __NOTE:__ Inbuilt macros will set the `_value_returned` parameter to `1` if a va
 <sup>2</sup> grblHAL specific extension.
 
 ---
-2024-09-21
+2024-10-24

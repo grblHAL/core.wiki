@@ -160,6 +160,17 @@ __Note:__ Do _not_ change or delete existing symbols unless told so in the drive
 The default build environment for Pi Pico \(RP2040\) is VSCode, see the [driver readme](https://github.com/grblHAL/RP2040) for link to information on how to.  
 Other drivers may also be built using VSCode, but this is not supported by the project for the time beeing.
 
+### PlatformIO
+
+Some drivers come with a _platformio.ini_ file that may be used for building.
+
+__NOTE:__ These are community provided, I do _not_ keep these updated since I do not use PlatformIO
+for building during development. If there are issues with them please fix and submit a PR with the changes!
+
+__NOTE:__ The Web Builder do use PlatformIO for building most of the drivers, the generated .ini-file \(job.ini\) can be added
+to the output by using [this link](http://svn.io-engineering.com:8080/?dev=1) when building.
+This can then be modified as needed and used for local builds.
+
 ---
-2023-02-23
+2024-10-25
 
