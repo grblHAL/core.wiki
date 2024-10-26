@@ -42,13 +42,14 @@ when metric mode \(G21\) is on and the current coordinate system is G54.
 
 `(abort, ...)`
 
-This will output the supplied message followed by raising error `253` thus terminating any running gcode.
-
+This will output the supplied message followed by raising error `253` thus terminating any running gcode.  
+Available from 20241025.
+ 
 Example:
 ```
 #200=123.456
 ...
-(abort, Something went wrong, parameter 200=#200)`
+(abort, Something went wrong, parameter 200=#200)
 ```
 outputs
 ```
@@ -122,7 +123,7 @@ __NOTE:__ Inbuilt macros will set the `_value_returned` parameter to `1` if a va
 | Name                 | Usage                                                       | Comment                   |
 |----------------------|-------------------------------------------------------------|---------------------------|
 | _vmajor              | Major grblHAL version number, currently 1.1.                |                           |
-| _vminor              | Minor grblHAL version number, currently 0.                  |                           |
+| _vminor              | Minor grblHAL version number, from build date \(YYMMDD\).   | Available from 20241025.  |
 | _line                | Current G Code line number.                                 |                           |
 | _motion_mode         | Current motion mode.                                        | See <sup>1</sup> below.   |
 | _plane               | Current plane: 170 - G17, 180 - G18, 190 - G19.             |                           |
@@ -214,22 +215,24 @@ __NOTE:__ Inbuilt macros will set the `_value_returned` parameter to `1` if a va
 
 ### Functions
 
-| Name            | Result                        |
-|-----------------|-------------------------------|
-| ABS[arg]        | Absolute value                |
-| ACOS[arg]       | Inverse cosine                |
-| ASIN[arg]       | Inverse sine                  |
-| ATAN[arg]/[arg] | Four quadrant inverse tangent |
-| COS[arg]        | Cosine                        |
-| EXISTS[arg]     | Named parameter exists        |
-| EXP[arg]        | e raised to the given power   |
-| FIX[arg]        | Round down to integer         |
-| FUP[arg]        | Round up to integer           |
-| LN[arg]         | Base-e logarithm              |
-| ROUND[arg]      | Round to nearest integer      |
-| SIN[arg]        | Sine                          |
-| SQRT[arg]       | Square root                   |
-| TAN[arg]        | Tanget                        |
+| Name            | Result                                      | Comment                  |
+|-----------------|---------------------------------------------|--------------------------|
+| ABS[arg]        | Absolute value                              |                          |
+| ACOS[arg]       | Inverse cosine                              |                          |
+| ASIN[arg]       | Inverse sine                                |                          |
+| ATAN[arg]/[arg] | Four quadrant inverse tangent               |                          |
+| COS[arg]        | Cosine                                      |                          |
+| EXISTS[arg]     | Named parameter exists                      |                          |
+| EXP[arg]        | e raised to the given power                 |                          |
+| FIX[arg]        | Round down to integer                       |                          |
+| FUP[arg]        | Round up to integer                         |                          |
+| LN[arg]         | Base-e logarithm                            |                          |
+| ROUND[arg]      | Round to nearest integer                    |                          |
+| SIN[arg]        | Sine                                        |                          |
+| SQRT[arg]       | Square root                                 |                          |
+| TAN[arg]        | Tanget                                      |                          |
+| PRM[arg]        | Value of numeric setting<sup>2</sup>        | Available from 20241025. |
+| PRM[arg,bit]    | Value of bit in integer setting<sup>2</sup> | Available from 20241025. |
 
 
 ### Flow control statements
