@@ -115,70 +115,71 @@ __NOTE:__ Inbuilt macros will set the `_value_returned` parameter to `1` if a va
 | 5361 - 5369 | Coordinate system 8, for G59.2 \(X, Y, Z, ...\).         | Yes                     |
 | 5381 - 5389 | Coordinate system 9, for G59.3 \(X, Y, Z, ...\).         | Yes                     |
 | 5399        | Result from last M66, wait for input. -1 if timed out.   | No                      |
+| 5400        | Tool number.                                             | No                      |
 | 5420 - 5427 | Current position including all offsets \(X, Y, Z, ...\). | No                      |
 | 5599        | Debug output, 1 if enabled else 0.                       | Yes                     |
 
 #### Predefined named parameters
 
-| Name                 | Usage                                                       | Comment                   |
+| Name                 | Usage                                                              | Comment                   |
 |----------------------|-------------------------------------------------------------|---------------------------|
-| _vmajor              | Major grblHAL version number, currently 1.1.                |                           |
-| _vminor              | Minor grblHAL version number, from build date \(YYMMDD\).   | Available from 20241025.  |
-| _line                | Current G Code line number.                                 |                           |
-| _motion_mode         | Current motion mode.                                        | See <sup>1</sup> below.   |
-| _plane               | Current plane: 170 - G17, 180 - G18, 190 - G19.             |                           |
-| _ccomp               | Active cutter compensation: 400 - G40.                      |                           |
-| _metric              | 1 if G21 is active, 0 if not.                               |                           |
-| _imperial            | 1 if G20 is active, 0 if not.                               |                           |
-| _absolute            | 1 if G90 is active, 0 if not.                               |                           |
-| _incremental         | 1 if G91 is active, 0 if not.                               |                           |
-| _inverse_time        | 1 if G93 is active, 0 if not.                               |                           |
-| _units_per_minute    | 1 if G94 is active, 0 if not.                               |                           |
-| _units_per_rev       | 1 if G95 is active, 0 if not.                               |                           |
-| _coord_system        | Current coordinate system: 540 - G54, 550 - G55, ...        |                           |
-| _tool_offset         | 1 if G43 is active, 0 if not.                               |                           |
-| _retract_r_plane     | 1 if G98 is active, 0 if not.                               |                           |
-| _retract_old_z       | 1 if G99 is active, 0 if not.                               |                           |
-| _spindle_rpm_mode    | 1 if G97 is active, 0 if not.                               |                           |
-| _spindle_css_mode    | 1 if G96 is active, 0 if not.                               |                           |
-| _ijk_absolute_mode   | 1 if G90.1 is active, 0 if not.                             |                           |             
-| _lathe_diameter_mode | 1 if G8 is active, 0 if not.                                |                           |
-| _lathe_radius_mode   | 1 if G7 is active, 0 if not.                                |                           |
-| _spindle_on          | 1 if spindle is running (M3 or M4), 0 if not.               |                           |
-| _spindle_cw          | 1 if spindle is running clockwise (M3), 0 if not.           |                           |
-| _mist                | 1 if M7 is active, 0 if not.                                |                           |
-| _flood               | 1 if M8 is active, 0 if not.                                |                           |
-| _speed_override      | 1 if M48 or M50P1 is active, 0 if not.                      |                           |
-| _feed_override       | 1 if M48 or M50p2 is active, 0 if not.                      |                           |
-| _adaptive_feed       | Always 0.                                                   |                           |
-| _feed_hold           | 1 if M53.1 is active, 0 if not.                             |                           |
-| _feed                | Current value of F.                                         | Not the actual feed rate. |
-| _rpm                 | Current value of S.                                         | Not the actual RPM.       |
-| _x                   | Current X coordinate including all offsets.                 | Same as #5420.            |
-| _y                   | Current Y coordinate including all offsets.                 | Same as #5421.            |
-| _z                   | Current Z coordinate including all offsets.                 | Same as #5422.            |
-| _a                   | Current A coordinate including all offsets.                 | Same as #5423.            |
-| _b                   | Current B coordinate including all offsets.                 | Same as #5424.            |
-| _c                   | Current C coordinate including all offsets.                 | Same as #5425.            |
-| _u                   | Current U coordinate including all offsets.                 | Same as #5426.            |
-| _v                   | Current V coordinate including all offsets.                 | Same as #5427.            |
-| _w                   | Current W coordinate including all offsets.                 | Same as #5428.            |
-| _abs_x               | Current absolute X coordinate (G53).                        |                           |
-| _abs_y               | Current absolute Y coordinate (G53).                        |                           |
-| _abs_z               | Current absolute Z coordinate (G53).                        |                           |
-| _abs_a               | Current absolute A coordinate (G53).                        |                           |
-| _abs_b               | Current absolute B coordinate (G53).                        |                           |
-| _abs_c               | Current absolute C coordinate (G53).                        |                           |
-| _abs_u               | Current absolute U coordinate (G53).                        |                           |
-| _abs_v               | Current absolute V coordinate (G53).                        |                           |
-| _abs_w               | Current absolute W coordinate (G53).                        |                           |
-| _current_tool        | Number of the tool in the spindle.                          | Same as #5400.            |
-| _current_pocket      | Always 0.                                                   |                           |
-| _selected_tool       | Current value of T.                                         | Default -1.               |
-| _selected_pocket     | Always -1.                                                  |                           |
-| _value               | Return value from the last G65 macro call.                  | Set to 0 on entry.        |
-| _value_returned      | 1 if last G65 macro call returned a value, 0 if not.        |                           |
-| _call_level          | Current nesting level for G65 macro calls or O subroutines. |                           |
+| _vmajor              | Major grblHAL version number, currently 1.1.                       |                           |
+| _vminor              | Minor grblHAL version number, from build date \(YYMMDD\).          | Available from 20241025.  |
+| _line                | Current G Code line number.                                        |                           |
+| _motion_mode         | Current motion mode.                                               | See <sup>1</sup> below.   |
+| _plane               | Current plane: 170 - G17, 180 - G18, 190 - G19.                    |                           |
+| _ccomp               | Active cutter compensation: 400 - G40.                             |                           |
+| _metric              | 1 if G21 is active, 0 if not.                                      |                           |
+| _imperial            | 1 if G20 is active, 0 if not.                                      |                           |
+| _absolute            | 1 if G90 is active, 0 if not.                                      |                           |
+| _incremental         | 1 if G91 is active, 0 if not.                                      |                           |
+| _inverse_time        | 1 if G93 is active, 0 if not.                                      |                           |
+| _units_per_minute    | 1 if G94 is active, 0 if not.                                      |                           |
+| _units_per_rev       | 1 if G95 is active, 0 if not.                                      |                           |
+| _coord_system        | Current coordinate system: 540 - G54, 550 - G55, ...               |                           |
+| _tool_offset         | 1 if G43 is active, 0 if not.                                      |                           |
+| _retract_r_plane     | 1 if G98 is active, 0 if not.                                      |                           |
+| _retract_old_z       | 1 if G99 is active, 0 if not.                                      |                           |
+| _spindle_rpm_mode    | 1 if G97 is active, 0 if not.                                      |                           |
+| _spindle_css_mode    | 1 if G96 is active, 0 if not.                                      |                           |
+| _ijk_absolute_mode   | 1 if G90.1 is active, 0 if not.                                    |                           |             
+| _lathe_diameter_mode | 1 if G8 is active, 0 if not.                                       |                           |
+| _lathe_radius_mode   | 1 if G7 is active, 0 if not.                                       |                           |
+| _spindle_on          | 1 if spindle is running (M3 or M4), 0 if not.                      |                           |
+| _spindle_cw          | 1 if spindle is running clockwise (M3), 0 if not.                  |                           |
+| _mist                | 1 if M7 is active, 0 if not.                                       |                           |
+| _flood               | 1 if M8 is active, 0 if not.                                       |                           |
+| _speed_override      | 1 if M48 or M50P1 is active, 0 if not.                             |                           |
+| _feed_override       | 1 if M48 or M50p2 is active, 0 if not.                             |                           |
+| _adaptive_feed       | Always 0.                                                          |                           |
+| _feed_hold           | 1 if M53.1 is active, 0 if not.                                    |                           |
+| _feed                | Current value of F.                                                | Not the actual feed rate. |
+| _rpm                 | Current value of S.                                                | Not the actual RPM.       |
+| _x                   | Current X coordinate including all offsets.                        | Same as #5420.            |
+| _y                   | Current Y coordinate including all offsets.                        | Same as #5421.            |
+| _z                   | Current Z coordinate including all offsets.                        | Same as #5422.            |
+| _a                   | Current A coordinate including all offsets.                        | Same as #5423.            |
+| _b                   | Current B coordinate including all offsets.                        | Same as #5424.            |
+| _c                   | Current C coordinate including all offsets.                        | Same as #5425.            |
+| _u                   | Current U coordinate including all offsets.                        | Same as #5426.            |
+| _v                   | Current V coordinate including all offsets.                        | Same as #5427.            |
+| _w                   | Current W coordinate including all offsets.                        | Same as #5428.            |
+| _abs_x               | Current absolute X coordinate (G53).                               |                           |
+| _abs_y               | Current absolute Y coordinate (G53).                               |                           |
+| _abs_z               | Current absolute Z coordinate (G53).                               |                           |
+| _abs_a               | Current absolute A coordinate (G53).                               |                           |
+| _abs_b               | Current absolute B coordinate (G53).                               |                           |
+| _abs_c               | Current absolute C coordinate (G53).                               |                           |
+| _abs_u               | Current absolute U coordinate (G53).                               |                           |
+| _abs_v               | Current absolute V coordinate (G53).                               |                           |
+| _abs_w               | Current absolute W coordinate (G53).                               |                           |
+| _current_tool        | Number of the tool in the spindle.                                 | Same as #5400.            |
+| _current_pocket      | Always 0.                                                          |                           |
+| _selected_tool       | Current value of T.                                                | Default -1.               |
+| _selected_pocket     | Always -1.                                                         |                           |
+| _value               | Return value from the last G65 macro or O subroutine call.         | Set to 0 on entry.        |
+| _value_returned      | 1 if last G65 macro or subroutine call returned a value, 0 if not. |                           |
+| _call_level          | Current nesting level for G65 macro calls or O subroutines.        |                           |
 
 <sup>1</sup> Motion modes:
 
@@ -259,4 +260,4 @@ __NOTE:__ Inbuilt macros will set the `_value_returned` parameter to `1` if a va
 <sup>2</sup> grblHAL specific extension.
 
 ---
-2024-10-24
+2025-01-03
