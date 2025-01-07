@@ -43,7 +43,7 @@ when metric mode \(G21\) is on and the current coordinate system is G54.
 `(abort, ...)`
 
 This will output the supplied message followed by raising error `253` thus terminating any running gcode.  
-Available from 20241025.
+Available from build 20241025.
  
 Example:
 ```
@@ -91,6 +91,17 @@ if not given the returned value is stored in the `_value` parameter.
 
 The reasoning behind having the P3 macro is that it can be used to simulate arrays, this since `<n>` and `<m>` can both be expressions.
 
+`G65P4` - get current machine state, available from build 20250107.
+
+| State | Description              |
+|-------|--------------------------|
+| 0     | Idle                     |
+| 2     | Check mode<sup>1</sup>   |
+| 4     | Cycle \(motion ongoing\) |
+| 10    | Tool change              |
+
+<sup>1</sup> In check mode non-inbuilt `G65` macros will not be run, only file availability will be checked.
+
 __NOTE:__ Inbuilt macros will set the `_value_returned` parameter to `1` if a value is returned, the value is then stored in the `_value` parameter.
 
 #### Numbered parameters
@@ -126,7 +137,7 @@ __NOTE:__ Inbuilt macros will set the `_value_returned` parameter to `1` if a va
 | _vmajor              | Major grblHAL version number, currently 1.1.                       |                           |
 | _vminor              | Minor grblHAL version number, from build date \(YYMMDD\).          | Available from 20241025.  |
 | _line                | Current G Code line number.                                        |                           |
-| _motion_mode         | Current motion mode.                                               | See <sup>1</sup> below.   |
+| _motion_mode         | Current motion mode.                                               | See <sup>2</sup> below.   |
 | _plane               | Current plane: 170 - G17, 180 - G18, 190 - G19.                    |                           |
 | _ccomp               | Active cutter compensation: 400 - G40.                             |                           |
 | _metric              | 1 if G21 is active, 0 if not.                                      |                           |
@@ -181,7 +192,7 @@ __NOTE:__ Inbuilt macros will set the `_value_returned` parameter to `1` if a va
 | _value_returned      | 1 if last G65 macro or subroutine call returned a value, 0 if not. |                           |
 | _call_level          | Current nesting level for G65 macro calls or O subroutines.        |                           |
 
-<sup>1</sup> Motion modes:
+<sup>2</sup> Motion modes:
 
 | Mode  | Value |
 |-------|-------|
@@ -232,8 +243,8 @@ __NOTE:__ Inbuilt macros will set the `_value_returned` parameter to `1` if a va
 | SIN[arg]        | Sine                                        |                          |
 | SQRT[arg]       | Square root                                 |                          |
 | TAN[arg]        | Tanget                                      |                          |
-| PRM[arg]        | Value of numeric setting<sup>2</sup>        | Available from 20241025. |
-| PRM[arg,bit]    | Value of bit in integer setting<sup>2</sup> | Available from 20241025. |
+| PRM[arg]        | Value of numeric setting<sup>3</sup>        | Available from 20241025. |
+| PRM[arg,bit]    | Value of bit in integer setting<sup>3</sup> | Available from 20241025. |
 
 
 ### Flow control statements
@@ -254,10 +265,10 @@ __NOTE:__ Inbuilt macros will set the `_value_returned` parameter to `1` if a va
 | endsub            | yes        | no              |                                                          |
 | call              | yes        | no              |                                                          |
 | return \[<expr\>] | yes        | no              |                                                          |                                           |
-| alarm  \<expr\>   | yes        | no              | \<expr\> must evaluate to a valid alarm code<sup>2</sup> |
-| error  \<expr\>   | yes        | no              | \<expr\> must evaluate to a valid error code<sup>2</sup> |
+| alarm  \<expr\>   | yes        | no              | \<expr\> must evaluate to a valid alarm code<sup>3</sup> |
+| error  \<expr\>   | yes        | no              | \<expr\> must evaluate to a valid error code<sup>3</sup> |
 
-<sup>2</sup> grblHAL specific extension.
+<sup>3</sup> grblHAL specific extension.
 
 ---
-2025-01-03
+2025-01-05
