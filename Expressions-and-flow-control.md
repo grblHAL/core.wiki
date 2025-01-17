@@ -191,6 +191,8 @@ __NOTE:__ Inbuilt macros will set the `_value_returned` parameter to `1` if a va
 | _value               | Return value from the last G65 macro or O subroutine call.         | Set to 0 on entry.        |
 | _value_returned      | 1 if last G65 macro or subroutine call returned a value, 0 if not. |                           |
 | _call_level          | Current nesting level for G65 macro calls or O subroutines.        |                           |
+| _probe_state         | Current probe input state. -1 if not available.<sup>3</sup>        | Available from 20250116.  |
+| _toolsetter_state    | Current toolsetter input state. -1 if not available.<sup>3</sup>   | Available from 20250116.  |
 
 <sup>2</sup> Motion modes:
 
@@ -227,24 +229,24 @@ __NOTE:__ Inbuilt macros will set the `_value_returned` parameter to `1` if a va
 
 ### Functions
 
-| Name            | Result                                      | Comment                  |
-|-----------------|---------------------------------------------|--------------------------|
-| ABS[arg]        | Absolute value                              |                          |
-| ACOS[arg]       | Inverse cosine                              |                          |
-| ASIN[arg]       | Inverse sine                                |                          |
-| ATAN[arg]/[arg] | Four quadrant inverse tangent               |                          |
-| COS[arg]        | Cosine                                      |                          |
-| EXISTS[arg]     | Named parameter exists                      |                          |
-| EXP[arg]        | e raised to the given power                 |                          |
-| FIX[arg]        | Round down to integer                       |                          |
-| FUP[arg]        | Round up to integer                         |                          |
-| LN[arg]         | Base-e logarithm                            |                          |
-| ROUND[arg]      | Round to nearest integer                    |                          |
-| SIN[arg]        | Sine                                        |                          |
-| SQRT[arg]       | Square root                                 |                          |
-| TAN[arg]        | Tanget                                      |                          |
-| PRM[arg]        | Value of numeric setting<sup>3</sup>        | Available from 20241025. |
-| PRM[arg,bit]    | Value of bit in integer setting<sup>3</sup> | Available from 20241025. |
+| Name            | Result                                       | Comment                  |
+|-----------------|----------------------------------------------|--------------------------|
+| ABS[arg]        | Absolute value.                              |                          |
+| ACOS[arg]       | Inverse cosine.                              |                          |
+| ASIN[arg]       | Inverse sine.                                |                          |
+| ATAN[arg]/[arg] | Four quadrant inverse tangent.               |                          |
+| COS[arg]        | Cosine.                                      |                          |
+| EXISTS[arg]     | Named parameter exists.                      |                          |
+| EXP[arg]        | e raised to the given power.                 |                          |
+| FIX[arg]        | Round down to integer.                       |                          |
+| FUP[arg]        | Round up to integer.                         |                          |
+| LN[arg]         | Base-e logarithm.                            |                          |
+| ROUND[arg]      | Round to nearest integer.                    |                          |
+| SIN[arg]        | Sine.                                        |                          |
+| SQRT[arg]       | Square root.                                 |                          |
+| TAN[arg]        | Tanget.                                      |                          |
+| PRM[arg]        | Value of numeric setting.<sup>3</sup>        | Available from 20241025. |
+| PRM[arg,bit]    | Value of bit in integer setting.<sup>3</sup> | Available from 20241025. |
 
 
 ### Flow control statements
@@ -268,7 +270,7 @@ __NOTE:__ Inbuilt macros will set the `_value_returned` parameter to `1` if a va
 | alarm  \<expr\>   | yes        | no              | \<expr\> must evaluate to a valid alarm code<sup>3</sup> |
 | error  \<expr\>   | yes        | no              | \<expr\> must evaluate to a valid error code<sup>3</sup> |
 
-<sup>3</sup> grblHAL specific extension.
+<sup>3</sup> grblHAL specific extension. Probe and toolsetter state parameters may return incorrect value. Use with care.
 
 ---
-2025-01-05
+2025-01-16
