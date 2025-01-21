@@ -347,7 +347,7 @@ Alarms can be enumerated with the `$EA` system command. Response is one line for
 
 #### Error codes
 
-Error codes can be enumerated with the `$EA` system command. Response is one line for each alarm, last line is `ok`.
+Error codes can be enumerated with the `$EE` system command. Response is one line for each error, last line is `ok`.
 
 `[ERRORCODE:<code>|<message>|<description>]`
 
