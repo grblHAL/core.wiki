@@ -21,14 +21,16 @@ To implement this easing into the movements into grblHAL the current implementat
 
 [picture of same graph as above with jerk smoothing]
 
-first: 	the acceleration value that the movement segments use is dependent on the segment that came before it.
+**First:** The acceleration value that the movement segments use is dependent on the segment that came before it.
 
-second: a proper jerk acceleration also demands that we not only easy into the acceleration ramp but also out of it. ideally acceleration should be zero or very close to it when reaching the end of the acceleration / decelration part of a movement block. to achive this the segments now also calcualte the remaining distance to the end of the acceleration ramp and start decreasing the aceeleration when the distance to the end of ramp is less than the distance neede to get to zero acceleration.
+**Second:** A proper jerk acceleration also demands that we not only easy into the acceleration ramp but also out of it. ideally acceleration should be zero or very close to it when reaching the end of the acceleration / decelration part of a movement block. to achive this the segments now also calcualte the remaining distance to the end of the acceleration ramp and start decreasing the aceeleration when the distance to the end of ramp is less than the distance neede to get to zero acceleration.
 
-third: 	since jerk acceleration takes longer to execute due to ramp up and ramp down of the acceleration at the start and end of a ramp we need to adjust the acceleration value the planner uses so it still calculates reasonable entry speeds, exit speeds and time's to decelerate/accelerate. 
+**Third:** Since jerk acceleration takes longer to execute due to ramp up and ramp down of the acceleration at the start and end of a ramp we need to adjust the acceleration value the planner uses so it still calculates reasonable entry speeds, exit speeds and time's to decelerate/accelerate. 
 	there are two general cases which we'll call the slow speed regime and the high speed regime:
-		-slow speed regime: incomplete jerk ramp (max acceleration is not reached)
-		-high speed regime: complete jerk ramp + time at max acceleration to reach programmed movement rates
+
+* slow speed regime: incomplete jerk ramp (max acceleration is not reached)
+
+* high speed regime: complete jerk ramp + time at max acceleration to reach programmed movement rates
 
 [picture comparing time needed of trapezoidal and jerk, showing the "effective" acceleration]
 
