@@ -63,7 +63,7 @@ bit1 - enable strict mode when hard limits enabled, this bit cannot be changed w
 ```
 
 `bit 1` defaults to `#define CHECK_LIMITS_AT_INIT` setting.  
-__NOTE:__ In strict mode switches will also be checked when `$X` is issued, if still engaged `error 45` will be reported. Homing is still possible, but for `$X` to work limit switches has to be disengaged or overridden.
+__NOTE:__ In strict mode switches will also be checked when `$X` is issued, if still engaged `error 45` will be reported.
 Homing is still possible, but for `$X` to work limit switches has to be disengaged or overridden.
 
 $22=\<mask\>  
