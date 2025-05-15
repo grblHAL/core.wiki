@@ -1,3 +1,6 @@
+> [!NOTE]
+> There is a know issue with jerk acceleration where jog commands may take a long time to complete. Work is ongoing to fix this.
+
 ## Traditional grblHAL motion planning
 
 grblHAL translates g-code into motion using a multi buffer system. 

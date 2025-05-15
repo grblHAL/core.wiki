@@ -12,6 +12,7 @@ Here is an overview:
 * ESP32: Either [Flash Download Tool](https://www.espressif.com/en/support/download/other-tools) \(Windows only - [how to use](https://domoticx.com/esp32-software-esp-flash-download-tool-flasher/)\) or [python utility](https://docs.espressif.com/projects/esptool/en/latest/esp32s3/esptool/flashing-firmware.html).
 
 * iMXRT1062 \(Teensy 4.x\): Use the [Teensy Loader App](https://www.pjrc.com/teensy/loader.html).
+From build 20250514 `$BL` can be used to put the controller in bootloader mode, useful when access to the programming button is restricted.
 
 * STM32Fxxx: Use a debug probe such as [ST-Link](https://www.st.com/en/development-tools/st-link-v2.html), upload via virtual drive \(Nucleo boards\), SD card or USB depending on the board.
 
@@ -172,5 +173,5 @@ to the output by using [this link](http://svn.io-engineering.com:8080/?dev=1) wh
 This can then be modified as needed and used for local builds.
 
 ---
-2024-10-25
+2025-05-15
 
