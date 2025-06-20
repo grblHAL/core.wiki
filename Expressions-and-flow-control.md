@@ -185,14 +185,16 @@ __NOTE:__ Inbuilt macros will set the `_value_returned` parameter to `1` if a va
 | _abs_v               | Current absolute V coordinate (G53).                               |                           |
 | _abs_w               | Current absolute W coordinate (G53).                               |                           |
 | _current_tool        | Number of the tool in the spindle.                                 | Same as #5400.            |
-| _current_pocket      | Always 0.                                                          |                           |
+| _current_pocket      | Same value as *_current_tool* unless file based tooltable enabled. | Available from 20250618.  |
 | _selected_tool       | Current value of T.                                                | Default -1.               |
-| _selected_pocket     | Always -1.                                                         |                           |
+| _selected_pocket     | Same value as *_selected_tool* unless file based tooltable enabled.| Available from 20250618.  |
 | _value               | Return value from the last G65 macro or O subroutine call.         | Set to 0 on entry.        |
 | _value_returned      | 1 if last G65 macro or subroutine call returned a value, 0 if not. |                           |
 | _call_level          | Current nesting level for G65 macro calls or O subroutines.        |                           |
 | _probe_state         | Current probe input state. -1 if not available.<sup>3</sup>        | Available from 20250116.  |
 | _toolsetter_state    | Current toolsetter input state. -1 if not available.<sup>3</sup>   | Available from 20250116.  |
+| _homed_state         | Current homed state. 1 if homed, 0 if not.<sup>3</sup>             | Available from 20250618.  |
+| _homed_axes          | Homed axes as bitfield, X = bit0, Y = bit1, ...<sup>3</sup>        | Available from 20250618.  |
 
 <sup>2</sup> Motion modes:
 
@@ -273,4 +275,4 @@ __NOTE:__ Inbuilt macros will set the `_value_returned` parameter to `1` if a va
 <sup>3</sup> grblHAL specific extension. Probe and toolsetter state parameters may return incorrect value. Use with care.
 
 ---
-2025-01-16
+2025-05-18
