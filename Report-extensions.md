@@ -130,7 +130,12 @@ A third line of options is added:
 
 `<comma separated list>` can contain any of the following values:
 
+From from build 20250626:  
+`ATC=1` - Automatic tool change (M6) available.  
+`ATC=0` - Automatic tool change (M6) configured but not available \(offline\). `M6` will fail with error 20.  
+Before build 20250626:  
 `ATC` - Automatic tool change (M6) available.  
+
 `BD` - Block delete signal/handling available.  
 `BT` - Bluetooth streaming available.  
 `ENUMS` - code enumerations are available.  
@@ -144,6 +149,7 @@ A third line of options is added:
 `OS` - Optional stop signal/handling available.  
 `PC` - Probe connected signal/handling available.  
 `PID` - PID log data available.  
+`PROBES=<n>` - More than one probe input available, `<n>` is the number of inputs.  
 `RT+` or `RT-` - Top bit set versions of printable real-time commands plus some additional ones are available.  
 `SED` - Settings descriptions available. Use `$SED=<n>` to output description for setting `<n>`, e.g. `$SED=14` to get a description for `$14`.  
 `SD` - SD Card streaming available.  
