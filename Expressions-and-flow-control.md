@@ -195,6 +195,7 @@ __NOTE:__ Inbuilt macros will set the `_value_returned` parameter to `1` if a va
 | _toolsetter_state    | Current toolsetter input state. -1 if not available.<sup>3</sup>   | Available from 20250116.  |
 | _homed_state         | Current homed state. 1 if homed, 0 if not.<sup>3</sup>             | Available from 20250618.  |
 | _homed_axes          | Homed axes as bitfield, X = bit0, Y = bit1, ...<sup>3</sup>        | Available from 20250618.  |
+| _tool_table_size     | Tool tbale size, 0 if not enabled.<sup>3</sup>                     | Available from 20250731.  |
 
 <sup>2</sup> Motion modes:
 
@@ -275,4 +276,4 @@ __NOTE:__ Inbuilt macros will set the `_value_returned` parameter to `1` if a va
 <sup>3</sup> grblHAL specific extension. Probe and toolsetter state parameters may return incorrect value. Use with care.
 
 ---
-2025-05-18
+2025-07-31
