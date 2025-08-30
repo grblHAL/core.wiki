@@ -65,7 +65,17 @@ New element `|MPG:<0|1>` used to inform that a pendant has released/taken contro
 `0` - pendant has released control, senders should resume normal operation - pendant enters listening mode.  
 `1` - pendant has taken over input stream, senders should disable UI but still update controls.
 
-New element `|SD:<pct complete>{,<filename>}` used to inform status when streaming from SD card.
+New element `|SD:<0|1|2|3>` used to inform SD card mount status on mount changes.  
+`0` - not mounted.  
+`1` - mounted.  
+`2` - not mounted, auto detect enabled.  
+`3` - mounted, auto detect enabled.  
+
+When streaming from a SD card the `|SD:` element is used to report streaming status:  
+`|SD:<pct complete>,<filename>` used to inform that streaming from SD card is ongoing and completion status \(percentage of blocks read\).  
+`|SD:Pending` used to inform that streaming has been temporarily suspended, e.g. during a tool change if sender interaction is required.
+
+The streaming status is only reported for regular status requests, _not_ when a full status is requested with `0x87`.
 
 New element `|H:<0|1>{,<axis bitmask>}` used to report homing status changes.  
 `0` - homing is not complete.  
@@ -432,4 +442,4 @@ Setting groups are hierachical and can be used for presenting settings in a grou
 `[SETTINGGROUP:1|0|General]`
 
 ---
-2024-02-01
+2025-08-30
