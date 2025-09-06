@@ -4,7 +4,7 @@ Third party apps can interact with the controller in a number of different ways.
 ### Keypad plugin
 
 The keypad plugin translates single character commands to actions. It supports two interfaces, one via I2C and one via an UART channel.  
-See the plugin readme for supported [command characters](https://github.com/grblHAL/grblHAL_MessageParser#readme).
+See the plugin readme for supported [command characters](https://github.com/grblHAL/Plugin_I2C_keypad).
 
 #### I2C interface
 
@@ -48,7 +48,7 @@ It may also use a control line for switching between passive and active mode.
 #### Passive mode
 
 In passive mode output from the controller is listened to, parsed, and typically used to update a display. This depends on an external sender continuously requesting real time reports.  
-To get started writing an app an event generating Grbl/grblHAL output parser written in C can be found [here](https://github.com/terjeio/GRBL_MPG_DRO_BoosterPack/blob/master/Firmware/MPG%20and%20DRO%20processor/grblcomm.c).
+To get started writing an app an event generating Grbl/grblHAL output parser written in C can be found [here](https://github.com/grblHAL/grblHAL_MessageParser).
 
 #### Active mode
 
