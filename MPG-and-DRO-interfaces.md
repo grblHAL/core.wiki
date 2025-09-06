@@ -20,7 +20,8 @@ in _my_machine.h_.
 
 _Controller requirements:__   
 An I2C port and and a strobe input that should be interrupt capable. The strobe input should be pulled high by the controller.  
-__NOTE:__ The app should use an open drain output for signalling, never drive the controller strobe pin actively high.
+> [!NOTE]
+> The app should use an open drain output for signalling, never drive the controller strobe pin actively high.
 
 #### UART interface
 
@@ -61,9 +62,10 @@ If via a dedicated input then the controller pin enabled as output and driven lo
 When the pin is driven low an app should wait for it to go high before attempting to claim control. When high the application can claim full control by pulling the pin low.
 If a claim is successful a complete real-time report is sent including the element `|MPG:1`, if not a normal status report is sent.
 The app has to keep the line low as long as it want to be in control, when releasing control it should let the line go high. If denied control it should also let the line go high.  
-__NOTE:__ The app should use an open drain output for signalling, never drive the controller pin actively high.
+> [!NOTE]
+> The app should use an open drain output for signalling, never drive the controller pin actively high.
 
-Mode switching via the `0x8B` real time command character requires the keypad plugin enabled in mode 2 and works pretty much the same as switching via a dedicated pin,
+Mode switching via the `0x8B` real time command character works pretty much the same as switching via a dedicated pin,
 the only difference is that the app cannot reliably detect that the controller is up and running.
 
 Ideally senders should disable its UI when an app is in full control, it can detect that by checking for the presence of a `|MPG:1` real-time report element.
@@ -71,10 +73,16 @@ When control is released a `|MPG:0` real-time report element is added. When a se
 
 This mode is enabled by commenting in (by removing the leading `//` characters)  
 `#define MPG_ENABLE 1`  
-in _my_machine.h_. For mode switching via the `0x8B` real time command character  
+in _my_machine.h_. For mode switching via the `0x8B` real time command character two options are available.
+
+1. Without the keypad plugin change the `MPG_ENABLE` value to 2:  
+`#define MPG_ENABLE 2`  
+
+2. With the keypad pugin:  
 `//#define KEYPAD_ENABLE 1`  
 has to be uncommented and changed to  
 `#define KEYPAD_ENABLE 2`
+
 
 _Controller requirements:__  
 A free UART port \(_not USB_\) and, if pin based mode switching is used, a pin that can be changed between output and input with pullup. The pin should be interrupt capable.  
@@ -89,7 +97,8 @@ The default connection parameters are 115200 baud, 1 start bit, no parity and 1 
 
 ---
 
-__NOTE:__ Currently only a few drivers and board maps support the full range of options. More may be added on request, or by pull requests, if the controller/board has the required resources available.
+> [!NOTE]
+> Currently only a few drivers and board maps support the full range of options. More may be added on request, or by pull requests, if the controller/board has the required resources available.
 
 ---
-2022-02-14
+2025-09-06
