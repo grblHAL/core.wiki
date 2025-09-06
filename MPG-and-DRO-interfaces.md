@@ -4,7 +4,7 @@ Third party apps can interact with the controller in a number of different ways.
 ### Keypad plugin
 
 The keypad plugin translates single character commands to actions. It supports two interfaces, one via I2C and one via an UART channel.  
-See the plugin readme for supported [command characters](https://github.com/grblHAL/Plugin_I2C_keypad).
+See the plugin readme for supported [command characters](https://github.com/grblHAL/grblHAL_MessageParser#readme).
 
 #### I2C interface
 
