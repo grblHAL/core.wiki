@@ -169,9 +169,8 @@ __NOTE:__ These are community provided, I do _not_ keep these updated since I do
 for building during development. If there are issues with them please fix and submit a PR with the changes!
 
 __NOTE:__ The Web Builder do use PlatformIO for building most of the drivers, the generated .ini-file \(job.ini\) can be added
-to the output by using [this link](http://svn.io-engineering.com:8080/?dev=1) when building.
+to the output by using [this link](https://svn.io-engineering.com:8443/?dev=1) when building.
 This can then be modified as needed and used for local builds.
 
 ---
-2025-05-15
-
+2025-09-19
