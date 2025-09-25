@@ -76,7 +76,8 @@ Most additional predefined parameters defined by LinuxCNC (ref section 5.2.3.1) 
 
 Syntax: `G65 P<id> (A- B- C- ...)` 
 
-__NOTES:__ Axis words `ABC` and `UVW` are only available if the corresponding axes are enabled.
+> [!NOTE]
+>  Axis words `ABC` and `UVW` are only available if the corresponding axes are enabled.
 
 #### Inbuilt G65 macros
 
@@ -100,9 +101,23 @@ The reasoning behind having the P3 macro is that it can be used to simulate arra
 | 4     | Cycle \(motion ongoing\) |
 | 10    | Tool change              |
 
+`G65P5Q<probe>` - select probe input. `<probe>` is the probe id, available from build 20250514.
+
+| Probe | Description     |
+|-------|-----------------|
+| 0     | Primary probe   |
+| 1     | Toolsetter      |
+| 2     | Secondary probe |
+
+> [!NOTE]
+> Selecting a probe input that is not available will raise an error.
+
+`G65P6` - disable spindle on/off delays for the next `M3`, `M4` or `M5` command, available from build 20250922.
+
 <sup>1</sup> In check mode non-inbuilt `G65` macros will not be run, only file availability will be checked.
 
-__NOTE:__ Inbuilt macros will set the `_value_returned` parameter to `1` if a value is returned, the value is then stored in the `_value` parameter.
+> [!NOTE]
+>  Inbuilt macros will set the `_value_returned` parameter to `1` if a value is returned, the value is then stored in the `_value` parameter.
 
 #### Numbered parameters
 
@@ -276,4 +291,4 @@ __NOTE:__ Inbuilt macros will set the `_value_returned` parameter to `1` if a va
 <sup>3</sup> grblHAL specific extension. Probe and toolsetter state parameters may return incorrect value. Use with care.
 
 ---
-2025-07-31
+2025-09-22
