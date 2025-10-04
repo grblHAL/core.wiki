@@ -210,7 +210,7 @@ The reasoning behind having the P3 macro is that it can be used to simulate arra
 | _toolsetter_state    | Current toolsetter input state. -1 if not available.<sup>3</sup>   | Available from 20250116.  |
 | _homed_state         | Current homed state. 1 if homed, 0 if not.<sup>3</sup>             | Available from 20250618.  |
 | _homed_axes          | Homed axes as bitfield, X = bit0, Y = bit1, ...<sup>3</sup>        | Available from 20250618.  |
-| _tool_table_size     | Tool tbale size, 0 if not enabled.<sup>3</sup>                     | Available from 20250731.  |
+| _tool_table_size     | Tool table size, 0 if not enabled.<sup>3</sup>                     | Available from 20250731.  |
 
 <sup>2</sup> Motion modes:
 

@@ -105,18 +105,21 @@ New element `|In:<result>` used to report last result from `M66` - _Wait for inp
 
 Since some of the elements are only sent on changes an additional real time request character, `0x87`, has been added for getting the complete status.
 
-__NOTE__: Drivers and/or plugins may extend this report with additional elements. Senders should be able to handle that, as a minimum by ignoring them.
+> [!NOTE]
+>  Drivers and/or plugins may extend this report with additional elements. Senders should be able to handle that, as a minimum by ignoring them.
 
 ## Other request responses or push messages
 
-__NOTE__: all request responses are delimited with \(ends with\) `ok` after the last line.
+> [!NOTE]
+> All request responses are delimited with \(ends with\) `ok` after the last line.
 
 #### System command extensions
 
 `$help` or `$help <topic>`
 
 Lists help topics or help for a specific topic. Most topics are for available settings, `$help commands` will list available `$` system commands.  
-__NOTE:__ Some system commands may not be documented in this Wiki page as they could be implemented by a plugin or a driver and documented elsewhere,
+> [!NOTE]
+> Some system commands may not be documented in this Wiki page as they could be implemented by a plugin or a driver and documented elsewhere,
 or because I have not made the effort to keep the documentation up to date.
 
 `$I` response:
@@ -213,7 +216,8 @@ Some missing from legacy grbl and new gcodes added, these are:
 
 A new setting flag has been added to `$10` for pushing this report on changes \(following a status report request\).
 
-__NOTE:__ Further codes may be added to this list as they become supported.
+> [!NOTE]
+> Further codes may be added to this list as they become supported.
 
 #### NGC parameters report extensions
 
@@ -237,7 +241,9 @@ If a tool table is available \(a compile time option in _grbl/config.h_\) tool t
 `[TLO:<<offset>|<axis offsets>>]`
 
 If tool length reference offset is set with the `$TLR` command, offset for the linear axis is added .  
-__NOTE:__ This may change in future versions to include offsets for all axes. Senders parsing this tag should be coded to handle that.
+
+> [!NOTE]
+> This may change in future versions to include offsets for all axes. Senders parsing this tag should be coded to handle that.
 
 `[TLR:<tool length reference offset>]`
 
@@ -246,15 +252,16 @@ __NOTE:__ This may change in future versions to include offsets for all axes. Se
 `$pins` - enumerate pins.
 
 Outputs a list of pin mappings, processor pin designation -> named pin function.  
-__NOTE:__ This list may not be 100% accurate in that some pins may be missing from the list, depending on the driver and/or the board map used.
+> [!NOTE]
+> This list may not be 100% accurate in that some pins may be missing from the list, depending on the driver and/or the board map used.
 
-`$pinstate` - enumerate auxillary pins with current state and capabilities in machine readable format:
+`$pinstate` - enumerate auxiliary pins with current state and capabilities in machine readable format:
 
 `[PINSTATE:<type>|<description>|<id>|<mode>|<capabilities>|<state>]`
 
 * `<type>` - string designating the type: `AIN` - analog in, `AOUT` - analog out, `DIN` - digital in, `DOUT` - digital out.
 
-* `<description>` - string, may be set by plugin code. If the pin is available for use via M62-M68 it is labeled `P<n>` or `E<n>` where `<n>` is the port number.
+* `<description>` - string, may be set by plugin code. If the pin is available for use via M62-M68 or by plugins it will be labeled `P<n>` or `E<n>`, `<n>` is the port number.
 
 * `<id>` - numeric id, used internally.
 
@@ -266,7 +273,8 @@ In the second position, digital input pins only:
 `-` - floating.  
 `D` - pulldown enabled.  
 `U` - pullup enabled.  
-__NOTE:__ this is the internal MCU state, not at the board physical pin connection.   
+> [!NOTE]
+> This is the state at the MCU pin, not neccesarily at the physical pin connection on the board which may be buffered.  
 In the third position, digital input pins only:  
 `-` - interrupt disabled.  
 `C` - change interrupt enabled.  
@@ -291,8 +299,9 @@ In the second position, digital input pins only:
 `U` - pullup available.    
 In the third position, digital input pins only:  
 `-` - not interrupt capable.  
-`A` - all interrupt modes are avaiable.  
-`C` - change interrupts \(rising/falling\) available.  
+`A` - all interrupt modes are available.  
+`C` - change interrupts \(rising/falling\) available. The MCU does not provide information about the initial state change.   
+`E` - change, rising and falling edge interrupts available.  
 `F` - falling edge interrupt available.  
 `H` - high state interrupt interrupt available.  
 `L` - low state interrupt available.  
@@ -305,6 +314,44 @@ For analog output pins a single character:
 
 * `<state>` - current state. For digital pins `0` or `1` for low and high respectively, for analog pins the input or output value.  
 If the driver does not support reading the state `?` is reported.
+
+#### Serial ports \(UART\)
+
+`$ports` - enumerate UART ports.  
+
+Available from build 20251004.
+
+`[PORT:<port>|<description>|<pin,RX>|<pin>,TX|{<baud>,<bits>,<parity>,<stop bits>{,<handshake>}|<claimed>}]`
+
+* `<port>` - port number \(instance\).
+
+* `<description>` - string, may be set by plugin code.
+
+* `<pin>` - string, allocated MCU pin.
+
+* `<baud>` - baud rate.
+
+* `<bits>` - number of data bits.
+
+* `<parity>` - parity.    
+`N` - none.  
+`E` - even.    
+`O` - odd.  
+`M` - mark.  
+`S` - space.
+
+* `<handshake>` - float, number of stop bits.    
+
+* `<stop bits>` - number of stop bits, not present if none.  
+`P` - wired \(RTS/CTS\).  
+`X` - xon/xoff.
+
+* `<claimed>` - availability 
+`C` - in use.  
+`F` - free.  
+
+> [!NOTE]
+> The format for the optional parameters, baud etc., may be changed in later versions.
 
 #### Spindles
 
@@ -344,7 +391,8 @@ The `$SPINDLESH` outputs spindle information in machine readable format.
 * `<min RPM>` - minimum RPM supported.
 * `<max RPM>` - maximum RPM supported.
 
-__NOTE:__ the min/max RPM elements are optional and will not be added to the output unless the spindle has been initialized.
+> [!NOTE]
+> The min/max RPM elements are optional and will not be added to the output unless the spindle has been initialized.
 
 `[SPINDLE:0|0|0|*DLIRV|PWM|0.0,1000.0]`
 
@@ -442,4 +490,4 @@ Setting groups are hierachical and can be used for presenting settings in a grou
 `[SETTINGGROUP:1|0|General]`
 
 ---
-2025-08-30
+2025-10-04
