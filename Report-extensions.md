@@ -273,7 +273,7 @@ In the second position, digital input pins only:
 `-` - floating.  
 `D` - pulldown enabled.  
 `U` - pullup enabled.  
-    This is the state at the MCU pin, not neccesarily at the physical pin connection on the board which may be buffered.  
+this is the state at the MCU pin, not neccesarily at the physical pin connection on the board which may be buffered.  
 In the third position, digital input pins only:  
 `-` - interrupt disabled.  
 `C` - change interrupt enabled.  
@@ -320,7 +320,7 @@ If the driver does not support reading the state `?` is reported.
 
 Available from build 20251004.
 
-`[PORT:<port>|<description>|<pin,RX>|<pin>,TX|{<baud>,<bits>,<parity>,<stop bits>{,<handshake>}|<claimed>}]`
+`[PORT:<port>|<description>|<pin,RX>|<pin>,TX{|<baud>,<bits>,<parity>,<stop bits>{,<handshake>}|<claimed>}]`
 
 * `<port>` - port number \(instance\).
 
