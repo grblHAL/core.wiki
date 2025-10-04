@@ -274,7 +274,8 @@ In the second position, digital input pins only:
 `D` - pulldown enabled.  
 `U` - pullup enabled.  
 > [!NOTE]
-> This is the state at the MCU pin, not neccesarily at the physical pin connection on the board which may be buffered.  
+> This is the state at the MCU pin, not neccesarily at the physical pin connection on the board which may be buffered.
+
 In the third position, digital input pins only:  
 `-` - interrupt disabled.  
 `C` - change interrupt enabled.  
