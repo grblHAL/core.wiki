@@ -207,7 +207,7 @@ The reasoning behind having the P3 macro is that it can be used to simulate arra
 | _value_returned      | 1 if last G65 macro or subroutine call returned a value, 0 if not. |                           |
 | _call_level          | Current nesting level for G65 macro calls or O subroutines.        |                           |
 | _probe_state         | Current probe input state. -1 if not available.<sup>3</sup>        | Available from 20250116.  |
-| _probe2_state        | Current probe 3 input state. -1 if not available.<sup>3</sup>      | Available from 20250118.  |
+| _probe2_state        | Current probe 2 input state. -1 if not available.<sup>3</sup>      | Available from 20250118.  |
 | _toolsetter_state    | Current toolsetter input state. -1 if not available.<sup>3</sup>   | Available from 20250116.  |
 | _homed_state         | Current homed state. 1 if homed, 0 if not.<sup>3</sup>             | Available from 20250618.  |
 | _homed_axes          | Homed axes as bitfield, X = bit0, Y = bit1, ...<sup>3</sup>        | Available from 20250618.  |
