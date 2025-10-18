@@ -320,7 +320,7 @@ If the driver does not support reading the state `?` is reported.
 
 Available from build 20251004.
 
-`[PORT:<port>|<description>|<pin,RX>|<pin>,TX{|<baud>,<bits>,<parity>,<stop bits>{,<handshake>}|<claimed>}]`
+`[PORT:<port>|<description>|<pin>,RX|<pin>,TX{|<baud>,<bits>,<parity>,<stop bits>{,<handshake>}|<claimed>}]`
 
 * `<port>` - port number \(instance\).
 
@@ -339,13 +339,13 @@ Available from build 20251004.
 `M` - mark.  
 `S` - space.
 
-* `<handshake>` - float, number of stop bits.    
-
-* `<stop bits>` - number of stop bits, not present if none.  
+* `<handshake>` - not present if none.    
 `P` - wired \(RTS/CTS\).  
 `X` - xon/xoff.
 
-* `<claimed>` - availability 
+* `<stop bits>` - float, number of stop bits - not present if none.  
+
+* `<claimed>` - availability.
 `C` - in use.  
 `F` - free.  
 
