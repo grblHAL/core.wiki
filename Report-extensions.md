@@ -422,7 +422,7 @@ Settings can be enumerated with the `$ES`, `$ESG` or `$ESH` system commands. Res
 
 __`$ES` formatted:__
 
-`[SETTING:<id>|<group id>|<name>|{<unit>}|<data type>|{<format}]|{<min>}|{<max>}]`
+`[SETTING:<id>|<group id>|<name>|{<unit>}|<data type>|{<format}]|{<min>}|{<max>}|{<reboot required>}|{<null allowed>}]`
 
 * `<id>` - setting id or number
 * `<group id>` - id to setting group the setting belongs to, see below. For advanced settings handling.
@@ -432,6 +432,8 @@ __`$ES` formatted:__
 * `<format>` - format string or comma separated list of allowed values/labels for data type 1, 2, and 3.
 * `<min>` - optional minimum value allowed.
 * `<max>` - optional maximum value allowed.
+* `<reboot required>` - `0` - not required, `1` - required for the setting to take effect.
+* `<null allowed>` - `0` - not not allowed if a `<min>` - `<max>` range is defined, `1` - allowed in addition to the `<min>` - `<max>` range of values.
 
 Data types:
 
@@ -489,4 +491,4 @@ Setting groups are hierachical and can be used for presenting settings in a grou
 `[SETTINGGROUP:1|0|General]`
 
 ---
-2025-10-04
+2025-10-23
