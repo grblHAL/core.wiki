@@ -81,7 +81,8 @@ Syntax: `G65 P<id> (A- B- C- ...)`
 
 #### Inbuilt G65 macros
 
-`G65P1Q<n>` - read numeric setting value. `<n>` is the setting number.
+`G65P1Q<n>` - read numeric setting value. `<n>` is the setting number.  
+`G65P1Q<n>S<value>` - set numeric setting value. `<n>` is the setting number, `<value>` is the new value. Available from build 20251028.
 
 `G65P2Q<tool>R<axis>` - read tool offset from tool table. `<tool>` isthe tool number, `<axis>` is the axis number: 0 = X, 1 = Y, ...
 
@@ -292,4 +293,4 @@ The reasoning behind having the P3 macro is that it can be used to simulate arra
 <sup>3</sup> grblHAL specific extension. Probe and toolsetter state parameters may return incorrect value. Use with care.
 
 ---
-2025-10-18
+2025-10-28
