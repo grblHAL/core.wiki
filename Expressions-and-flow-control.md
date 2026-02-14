@@ -76,9 +76,6 @@ Most additional predefined parameters defined by LinuxCNC (ref section 5.2.3.1) 
 
 Syntax: `G65 P<id> (A- B- C- ...)` 
 
-> [!NOTE]
->  Axis words `ABC` and `UVW` are only available if the corresponding axes are enabled.
-
 #### Inbuilt G65 macros
 
 `G65P1Q<n>` - read numeric setting value. `<n>` is the setting number.  
@@ -213,6 +210,7 @@ The reasoning behind having the P3 macro is that it can be used to simulate arra
 | _homed_state         | Current homed state. 1 if homed, 0 if not.<sup>3</sup>             | Available from 20250618.  |
 | _homed_axes          | Homed axes as bitfield, X = bit0, Y = bit1, ...<sup>3</sup>        | Available from 20250618.  |
 | _tool_table_size     | Tool table size, 0 if not enabled.<sup>3</sup>                     | Available from 20250731.  |
+| _free_memory         | Free memory in KBytes, -1 if not available.<sup>3</sup>            | Available from 20251102.  |
 
 <sup>2</sup> Motion modes:
 
@@ -293,4 +291,4 @@ The reasoning behind having the P3 macro is that it can be used to simulate arra
 <sup>3</sup> grblHAL specific extension. Probe and toolsetter state parameters may return incorrect value. Use with care.
 
 ---
-2025-10-28
+2026-02-14
