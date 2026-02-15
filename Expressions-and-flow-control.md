@@ -78,7 +78,7 @@ Syntax: `G65 P<id> (A- B- C- ...)`
 
 #### Inbuilt G65 macros
 
-`G65P1Q<n>` - read numeric setting value. `<n>` is the setting number.  
+`G65P1Q<n>` - read numeric setting value. `<n>` is the setting number. Alternatively the `PRM[]` function can be used.  
 `G65P1Q<n>S<value>` - set numeric setting value. `<n>` is the setting number, `<value>` is the new value. Available from build 20251028.
 
 `G65P2Q<tool>R<axis>` - read tool offset from tool table. `<tool>` isthe tool number, `<axis>` is the axis number: 0 = X, 1 = Y, ...
@@ -112,10 +112,33 @@ The reasoning behind having the P3 macro is that it can be used to simulate arra
 
 `G65P6` - disable spindle on/off delays for the next `M3`, `M4` or `M5` command, available from build 20250922.
 
+`G65P7` - send Modbus message, available from build 20260215.
+
+`G65P7 S- F- R- <X->` for function codes 1-4.  
+`G65P7 S- F- R- A-` for function code 5 and 6.  
+`G65P7 S- F-` for function code 7.  
+`G65P7 S- F- R- A- <B-> <C->` for function codes 16 and 17.  
+
+`S` - Modbus server address.  
+`F` - Modbus function code, 1-7, 16 and 17 are supported.  
+`R` - register base address.  
+`X` - number of registers to read, allowed range is 1 - 3. Defaults to 1.  
+`A` - first value.  
+`B` - second value.  
+`C` - third value.
+
+On exceptions `_value_returned` is set to `0` and `_value` to the exception code.  
+On success `_value_returned` is set to the number of values received and `_value`, `_value2` and `_value3` is set accordingly.
+
+> [!NOTE]
+> This has only been tested with a simulator so use with care and report any issues!
+
+ **
+
 <sup>1</sup> In check mode non-inbuilt `G65` macros will not be run, only file availability will be checked.
 
 > [!NOTE]
->  Inbuilt macros will set the `_value_returned` parameter to `1` if a value is returned, the value is then stored in the `_value` parameter.
+> Inbuilt macros will set the `_value_returned` parameter to `1` if a value is returned, the value is then stored in the `_value` parameter.
 
 #### Numbered parameters
 
@@ -206,6 +229,7 @@ The reasoning behind having the P3 macro is that it can be used to simulate arra
 | _call_level          | Current nesting level for G65 macro calls or O subroutines.        |                           |
 | _probe_state         | Current probe input state. -1 if not available.<sup>3</sup>        | Available from 20250116.  |
 | _probe2_state        | Current probe 2 input state. -1 if not available.<sup>3</sup>      | Available from 20251018.  |
+| _active_probe        | Current active probe. -1 if not available.<sup>3</sup>             | Available from 20260125.  |
 | _toolsetter_state    | Current toolsetter input state. -1 if not available.<sup>3</sup>   | Available from 20250116.  |
 | _homed_state         | Current homed state. 1 if homed, 0 if not.<sup>3</sup>             | Available from 20250618.  |
 | _homed_axes          | Homed axes as bitfield, X = bit0, Y = bit1, ...<sup>3</sup>        | Available from 20250618.  |
@@ -291,4 +315,4 @@ The reasoning behind having the P3 macro is that it can be used to simulate arra
 <sup>3</sup> grblHAL specific extension. Probe and toolsetter state parameters may return incorrect value. Use with care.
 
 ---
-2026-02-14
+2026-02-15
