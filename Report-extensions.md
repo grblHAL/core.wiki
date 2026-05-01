@@ -247,6 +247,26 @@ If tool length reference offset is set with the `$TLR` command, offset for the l
 
 `[TLR:<tool length reference offset>]`
 
+#### Limit switches state
+
+`$lim` - output limit switches state as comma separated list of axis letters:
+
+`[LIMITS:<min, primary motors>,<max, primary motors>,<min, secondary motors>,<max, secondary motors>]`
+
+The corresponding axis letter shows up when the limit input is asserted.
+
+#### Last input signals events
+
+`$lev` - output last control and limit switches events as comma separated list of signals and axis letters:
+
+`[LASTEVENTS:<control signals>,<min, primary motors>,<max, primary motors>,<min, secondary motors>,<max, secondary motors>]`
+
+`<controls signals>` letters are the same as in the <a href=#realtime-report>real time report</a> `Pn:` element limited to interrupt enabled inputs. 
+Limit switches status is in the same format as the `$lim` command output.
+
+> [!NOTE]
+> Issue a soft reset command to clear the output.
+
 #### Pins
 
 `$pins` - enumerate pins.
@@ -491,4 +511,4 @@ Setting groups are hierachical and can be used for presenting settings in a grou
 `[SETTINGGROUP:1|0|General]`
 
 ---
-2025-10-23
+2026-05-01
