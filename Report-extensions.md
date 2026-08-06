@@ -143,7 +143,10 @@ A third line of options is added:
 
 `<comma separated list>` can contain any of the following values:
 
-From from build 20250626:  
+From build 20260806:
+`RF` - Rotary fix compiled in.  
+
+From build 20250626:
 `ATC=1` - Automatic tool change (M6) available.  
 `ATC=0` - Automatic tool change (M6) configured but not available \(offline\). `M6` will fail with error 20.  
 Before build 20250626:  
@@ -511,4 +514,4 @@ Setting groups are hierachical and can be used for presenting settings in a grou
 `[SETTINGGROUP:1|0|General]`
 
 ---
-2026-05-01
+2026-08-06
