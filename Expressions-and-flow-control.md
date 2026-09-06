@@ -122,7 +122,7 @@ The reasoning behind having the P3 macro is that it can be used to simulate arra
 `S` - Modbus server address.  
 `F` - Modbus function code, 1-7, 16 and 17 are supported.  
 `R` - register base address.  
-`X` - number of registers to read, allowed range is 1 - 3. Defaults to 1.  
+`X` - number of registers or bits to read or write, allowed range is for 1 - 3 for function codes 3 and 4 and 1 - 16 for function codes 1, 2 and 15. Defaults to 1.  
 `A` - first value.  
 `B` - second value.  
 `C` - third value.
@@ -315,4 +315,4 @@ On success `_value_returned` is set to the number of values received and `_value
 <sup>3</sup> grblHAL specific extension. Probe and toolsetter state parameters may return incorrect value. Use with care.
 
 ---
-2026-02-15
+2026-09-05
