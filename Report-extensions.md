@@ -71,8 +71,8 @@ New element `|SD:<0|1|2|3>` used to inform SD card mount status on mount changes
 `2` - not mounted, auto detect enabled.  
 `3` - mounted, auto detect enabled.  
 
-When streaming from a SD card the `|SD:` element is used to report streaming status:  
-`|SD:<pct complete>,<filename>` used to inform that streaming from SD card is ongoing and completion status \(percentage of blocks read\).  
+When streaming G-code from a local file system the `|SD:` element is used to report streaming status:  
+`|SD:<pct complete>,<filename>` used to inform that streaming from a local file system is ongoing and completion status \(percentage of blocks read\).  
 `|SD:Pending` used to inform that streaming has been temporarily suspended, e.g. during a tool change if sender interaction is required.
 
 The streaming status is only reported for regular status requests, _not_ when a full status is requested with `0x87`.
@@ -235,20 +235,31 @@ If homing is enabled axis home positions in machine coordinates are added togeth
 
 `[HOME:<axis home positions>:<axis bitmask>]`
 
-If a tool table is available \(a compile time option in _grbl/config.h_\) tool table contents is added.
+If a tool table is available \(a compile time option in _grbl/config.h_\ or via a plugin) tool table contents is added:
 
-`[T:<tool number>,<axis offsets>]`
+`[T:<tool number>|<axis offsets>|<tool radius>|<tool orientation>|<tool name>{|<pocket number>}]`
+
+`<tool orientation>` is a comma separated list containing the orientation id, front angle and back angle.
+> [!NOTE]
+> Tool orientation is only relevant in lathe mode and is currently hardcoded to `6,0,0`.
 
 `TLO` report may include offsets for all axes, dependent on compatibility level.
 
 `[TLO:<<offset>|<axis offsets>>]`
 
-If tool length reference offset is set with the `$TLR` command, offset for the linear axis is added .  
-
-> [!NOTE]
-> This may change in future versions to include offsets for all axes. Senders parsing this tag should be coded to handle that.
+If tool length reference offset is set with the `$TLR` command, the reference offset for the linear axis is added:  
 
 `[TLR:<tool length reference offset>]`
+
+If tool length reference offset is set with the `$TLR` command, data for where and for which axis it was probed is added:
+
+`[TLR@:<position>:<linear axis>:<at g593>]`  
+
+`<position>` - two comma separated values, typically the X and Y position.  
+`<linear axis>` - axis index of the linear axis, typically `2` \(Z axis), the position can be extracted from the `TLR:` element.  
+`<at g593>` - `1` if probed at the G59.3 position, `0` otherwise.
+
+ Available form build 20260919.
 
 #### Limit switches state
 
@@ -514,4 +525,4 @@ Setting groups are hierachical and can be used for presenting settings in a grou
 `[SETTINGGROUP:1|0|General]`
 
 ---
-2026-08-06
+2026-09-19
